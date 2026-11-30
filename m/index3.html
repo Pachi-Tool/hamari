@@ -82,6 +82,7 @@
 <header>
   <p class="eyebrow">HAMARI PROBABILITY</p>
   <h1>とある魔術の禁書目録3<br>ハマり確率</h1>
+  <p class="origin-lead">鎌池和馬氏の小説が原作の『とある魔術の禁書目録』が元ネタの台です。</p>
   <div class="spec-bar">
     <span>大当たり確率 <b>1/348</b></span>
     <span>ハイミドル</span>
@@ -179,6 +180,47 @@
 </section>
 
 <section class="panel">
+  <h2>とある魔術の禁書目録3の大当たりの内訳</h2>
+  <ul class="bd-lines">
+    <li>図柄揃い<b>1/348</b> <small>（液晶に数字図柄が揃う確率）</small></li>
+    <li>前半ST（30回転）<b>1/99</b> <small>（LIMIT BREAK CHANCE）</small></li>
+    <li>後半ST（100回転）<b>1/128</b> <small>（とある魔術の最強激突）</small></li>
+    <li>ST最終回転（1回転）<b>1/4</b> <small>（LAST CHANCE。成功するとSTリスタート）</small></li>
+    <li>ST突入率<b>50%</b></li>
+    <li>継続率<b>約75%</b> <small>（前半・後半・最終回転の合算）</small></li>
+  </ul>
+  <h3>通常時（ヘソ）の大当たり</h3>
+  <div class="table-scroll">
+    <table>
+      <tr><th>出玉</th><th>割合</th><th>このあと</th></tr>
+      <tr><td>約1500個</td><td>50%</td><td>ST</td></tr>
+      <tr><td>約1500個</td><td>50%</td><td>通常</td></tr>
+    </table>
+  </div>
+  <h3>前半ST中の大当たり</h3>
+  <div class="table-scroll">
+    <table>
+      <tr><th>出玉</th><th>割合</th></tr>
+      <tr><td>約3000個＋超LIMIT BREAK BONUS</td><td>50%</td></tr>
+      <tr><td>約1500個</td><td>50%</td></tr>
+    </table>
+  </div>
+  <h3>超LIMIT BREAK BONUSの出玉</h3>
+  <div class="table-scroll">
+    <table>
+      <tr><th>出玉</th><th>割合</th></tr>
+      <tr><td>約7500個以上</td><td>12.5%</td></tr>
+      <tr><td>約6000個</td><td>12.5%</td></tr>
+      <tr><td>約4500個</td><td>25%</td></tr>
+      <tr><td>約3000個</td><td>50%</td></tr>
+    </table>
+  </div>
+  <h3>後半ST中の大当たり</h3>
+  <p>すべて約3000個です。</p>
+  <p class="src" style="margin-top:10px;font-size:12px;color:var(--text-dim);">出典：<a href="https://www.p-world.co.jp/machine/database/10566" target="_blank" rel="noopener nofollow">P-WORLD</a>、<a href="https://1geki.jp/pachinko/e_toaruindex3/39/" target="_blank" rel="noopener nofollow">1GEKI</a></p>
+</section>
+
+<section class="panel">
   <h2>とある魔術の禁書目録3の元ネタ</h2>
   <p>とある魔術の禁書目録は、鎌池和馬氏の小説で、イラストは灰村キヨタカ氏が担当しています。2004年4月に電撃文庫から刊行が始まり、テレビアニメ第1期は2008年10月に放送されました。スピンオフに「とある科学の超電磁砲」があります。</p>
   <p style="margin-top:10px;font-size:12px;color:var(--text-dim);">元ネタの出典：<a href="https://ja.wikipedia.org/wiki/%E3%81%A8%E3%81%82%E3%82%8B%E9%AD%94%E8%A1%93%E3%81%AE%E7%A6%81%E6%9B%B8%E7%9B%AE%E9%8C%B2" target="_blank" rel="noopener nofollow">Wikipedia「とある魔術の禁書目録」</a></p>
@@ -199,24 +241,6 @@
   <p style="margin-top:10px;font-size:12px;color:var(--text-dim);">
     ※たとえには、確率が計算で決まる出来事だけを使っています。
   </p>
-</section>
-
-<section class="panel">
-  <h2>1/348という数字の読み方</h2>
-  <p>348回転回しても、まだ当たっていない確率は36.7%あります。
-     大当たりを引いている確率が50%を超えるのは、約241回転を回した時点です。</p>
-  <p>ハマったあとの当たりやすさや、「分母まで回せば当たる」という誤解については、
-     <a href="../articles/bunbo.html">分母の誤解の記事</a>と
-     <a href="../articles/hamari-dai.html">ハマり台の記事</a>で詳しく説明しています。</p>
-</section>
-
-<section class="panel">
-  <h2>ハマり確率をもっと知る</h2>
-  <ul class="others">
-    <li><a href="../articles/hamari-keisan.html"><span>ハマり確率の計算方法をやさしく解説</span></a></li>
-    <li><a href="../articles/bunbo.html"><span>分母まで回せば当たる？本当の当たりやすさ</span></a></li>
-    <li><a href="../articles/hamari-dai.html"><span>ハマり台は当たりやすい？数字で確かめる</span></a></li>
-  </ul>
 </section>
 
 <section class="panel">
@@ -245,6 +269,8 @@
 
 <script>
 var PROB = 348;
+var basis = document.getElementById('basis');
+if(basis){ basis.addEventListener('change', function(){ PROB = parseFloat(basis.value); }); }
 var NAME = "とある魔術の禁書目録3";
 var PAGE = "https://pachi-tool.com/m/index3.html";
 var TAGS = "#禁書目録 #ハマり計算機 #パチンコ";

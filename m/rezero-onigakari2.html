@@ -82,6 +82,7 @@
 <header>
   <p class="eyebrow">HAMARI PROBABILITY</p>
   <h1>リゼロ 鬼がかり2<br>ハマり確率</h1>
+  <p class="origin-lead">長月達平氏の小説が原作の『Re:ゼロから始める異世界生活』が元ネタの台です。</p>
   <div class="spec-bar">
     <span>大当たり確率 <b>1/349.9</b></span>
     <span>ハイミドル</span>
@@ -179,6 +180,34 @@
 </section>
 
 <section class="panel">
+  <h2>リゼロ 鬼がかり2の大当たりの内訳</h2>
+  <ul class="bd-lines">
+    <li>通常時<b>1/349.9</b></li>
+    <li>RUSH中<b>1/99.9</b></li>
+  </ul>
+  <h3>通常時の大当たり</h3>
+  <div class="table-scroll">
+    <table>
+      <tr><th>出玉</th><th>割合</th><th>このあと</th></tr>
+      <tr><td>約3000個</td><td>10%</td><td>RUSH</td></tr>
+      <tr><td>約1500個</td><td>45%</td><td>RUSH</td></tr>
+      <tr><td>約1500個</td><td>45%</td><td>通常</td></tr>
+    </table>
+  </div>
+  <h3>RUSH中の大当たり</h3>
+  <div class="table-scroll">
+    <table>
+      <tr><th>出玉</th><th>割合</th></tr>
+      <tr><td>約6000個</td><td>25%</td></tr>
+      <tr><td>約1500個</td><td>55%</td></tr>
+      <tr><td>約300個</td><td>6%</td></tr>
+      <tr><td>Re:Start</td><td>14%</td></tr>
+    </table>
+  </div>
+  <p class="src" style="margin-top:10px;font-size:12px;color:var(--text-dim);">出典：<a href="https://www.p-world.co.jp/machine/database/10557" target="_blank" rel="noopener nofollow">P-WORLD</a>、<a href="https://pachiseven.jp/machines_v2/7467" target="_blank" rel="noopener nofollow">パチセブン</a></p>
+</section>
+
+<section class="panel">
   <h2>リゼロ 鬼がかり2の元ネタ</h2>
   <p>Re:ゼロから始める異世界生活は、長月達平氏の小説で、2012年4月に「小説家になろう」でのウェブ連載が始まりました。2014年1月にMF文庫Jから書籍化され、テレビアニメは2016年4月に放送が始まっています。</p>
   <p style="margin-top:10px;font-size:12px;color:var(--text-dim);">元ネタの出典：<a href="https://ja.wikipedia.org/wiki/Re%3A%E3%82%BC%E3%83%AD%E3%81%8B%E3%82%89%E5%A7%8B%E3%82%81%E3%82%8B%E7%95%B0%E4%B8%96%E7%95%8C%E7%94%9F%E6%B4%BB" target="_blank" rel="noopener nofollow">Wikipedia「Re:ゼロから始める異世界生活」</a></p>
@@ -199,24 +228,6 @@
   <p style="margin-top:10px;font-size:12px;color:var(--text-dim);">
     ※たとえには、確率が計算で決まる出来事だけを使っています。
   </p>
-</section>
-
-<section class="panel">
-  <h2>1/349.9という数字の読み方</h2>
-  <p>350回転回しても、まだ当たっていない確率は36.7%あります。
-     大当たりを引いている確率が50%を超えるのは、約243回転を回した時点です。</p>
-  <p>ハマったあとの当たりやすさや、「分母まで回せば当たる」という誤解については、
-     <a href="../articles/bunbo.html">分母の誤解の記事</a>と
-     <a href="../articles/hamari-dai.html">ハマり台の記事</a>で詳しく説明しています。</p>
-</section>
-
-<section class="panel">
-  <h2>ハマり確率をもっと知る</h2>
-  <ul class="others">
-    <li><a href="../articles/hamari-keisan.html"><span>ハマり確率の計算方法をやさしく解説</span></a></li>
-    <li><a href="../articles/bunbo.html"><span>分母まで回せば当たる？本当の当たりやすさ</span></a></li>
-    <li><a href="../articles/hamari-dai.html"><span>ハマり台は当たりやすい？数字で確かめる</span></a></li>
-  </ul>
 </section>
 
 <section class="panel">
@@ -245,6 +256,8 @@
 
 <script>
 var PROB = 349.9;
+var basis = document.getElementById('basis');
+if(basis){ basis.addEventListener('change', function(){ PROB = parseFloat(basis.value); }); }
 var NAME = "リゼロ 鬼がかり2";
 var PAGE = "https://pachi-tool.com/m/rezero-onigakari2.html";
 var TAGS = "#リゼロ #ハマり計算機 #パチンコ";

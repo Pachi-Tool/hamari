@@ -82,8 +82,10 @@
 <header>
   <p class="eyebrow">HAMARI PROBABILITY</p>
   <h1>タクトオーパス デスティニー<br>ハマり確率</h1>
+  <p class="origin-lead">DeNAと広井王子氏が原作の『takt op.』が元ネタの台です。</p>
   <div class="spec-bar">
-    <span>大当たり確率 <b>1/1394.38</b></span>
+    <span>図柄揃い確率 <b>1/1394.38</b></span>
+    <span>大当たり確率（合算） <b>1/348.59</b></span>
     <span>ハイミドル</span>
     <span>ニューギン</span>
   </div>
@@ -91,6 +93,11 @@
 
 <section class="panel calc">
   <h2>ハマり回転数を入れて計算する</h2>
+  <div class="basis-row"><label for="basis">どちらの確率で数えるか</label>
+  <select id="basis">
+    <option value="1394.38">図柄揃いだけで数える（1/1394.38）</option>
+    <option value="348.59">チャージも数える（1/348.59）</option>
+  </select></div>
   <label for="spin">タクトオーパス デスティニーで何回転ハマったか</label>
   <input type="number" id="spin" value="1000" min="1" step="1" inputmode="numeric">
   <button id="btn">計算する</button>
@@ -126,22 +133,22 @@
   <h2>回転数別 ハマり確率</h2>
   <div class="table-scroll">
     <table>
-      <tr><th>ハマり回転数</th><th>そこまで当たらない確率</th><th>遭遇する頻度</th></tr>
-      <tr><td>100回転</td><td>93.1%</td><td>よくあるハマり</td></tr>
-      <tr><td>200回転</td><td>86.6%</td><td>よくあるハマり</td></tr>
-      <tr><td>300回転</td><td>80.6%</td><td>よくあるハマり</td></tr>
-      <tr><td>500回転</td><td>69.9%</td><td>よくあるハマり</td></tr>
-      <tr><td>700回転</td><td>60.5%</td><td>よくあるハマり</td></tr>
-      <tr class="mark"><td>1,000回転</td><td>48.8%</td><td>約2回に1回</td></tr>
-      <tr><td>1,200回転</td><td>42.3%</td><td>約2回に1回</td></tr>
-      <tr><td>1,500回転</td><td>34.1%</td><td>約3回に1回</td></tr>
-      <tr class="mark"><td>2,000回転</td><td>23.8%</td><td>約4回に1回</td></tr>
-      <tr><td>2,500回転</td><td>16.6%</td><td>約6回に1回</td></tr>
-      <tr><td>3,000回転</td><td>11.6%</td><td>約9回に1回</td></tr>
+      <tr><th>ハマり回転数</th><th>図柄揃いだけで数える<br>（1/1394.38）</th><th>チャージも数える<br>（1/348.59）</th></tr>
+      <tr><td>100回転</td><td>93.1%<br><small>よくあるハマり</small></td><td>75.0%<br><small>よくあるハマり</small></td></tr>
+      <tr><td>200回転</td><td>86.6%<br><small>よくあるハマり</small></td><td>56.3%<br><small>よくあるハマり</small></td></tr>
+      <tr><td>300回転</td><td>80.6%<br><small>よくあるハマり</small></td><td>42.2%<br><small>約2回に1回</small></td></tr>
+      <tr><td>500回転</td><td>69.9%<br><small>よくあるハマり</small></td><td>23.8%<br><small>約4回に1回</small></td></tr>
+      <tr><td>700回転</td><td>60.5%<br><small>よくあるハマり</small></td><td>13.4%<br><small>約7回に1回</small></td></tr>
+      <tr class="mark"><td>1,000回転</td><td>48.8%<br><small>約2回に1回</small></td><td>5.65%<br><small>約18回に1回</small></td></tr>
+      <tr><td>1,200回転</td><td>42.3%<br><small>約2回に1回</small></td><td>3.18%<br><small>約31回に1回</small></td></tr>
+      <tr><td>1,500回転</td><td>34.1%<br><small>約3回に1回</small></td><td>1.34%<br><small>約74回に1回</small></td></tr>
+      <tr class="mark"><td>2,000回転</td><td>23.8%<br><small>約4回に1回</small></td><td>0.320%<br><small>約313回に1回</small></td></tr>
+      <tr><td>2,500回転</td><td>16.6%<br><small>約6回に1回</small></td><td>0.076%<br><small>約1,316回に1回</small></td></tr>
+      <tr><td>3,000回転</td><td>11.6%<br><small>約9回に1回</small></td><td>0.018%<br><small>約5,533回に1回</small></td></tr>
     </table>
   </div>
   <p style="margin-top:14px;font-size:12px;color:var(--text-dim);">
-    ※通常時の大当たり確率1/1394.38をもとにした理論値です。「遭遇する頻度」は、大当たり何回に1度そのハマりに出会うかの目安です。<br>※図柄揃い確率1/1394.38をもとに算出しています。大当り確率は約1/348.59です。
+    ※数字は「そこまで当たらない確率」と、その下に「遭遇する頻度」（大当たり何回に1度出会うか）です。データカウンターでチャージを大当たりに数えるかは、お店の台によって違います。自分の店の表示に合うほうを選んでください。<br>※図柄揃い確率1/1394.38をもとに算出しています。大当り確率は約1/348.59です。
   </p>
 </section>
 
@@ -179,6 +186,33 @@
 </section>
 
 <section class="panel">
+  <h2>タクトオーパス デスティニーの大当たりの内訳</h2>
+  <ul class="bd-lines">
+    <li>図柄揃い<b>1/1394.38</b> <small>（RUSHに入る可能性がある当たり）</small></li>
+    <li>チャージ<b>1/464.79</b> <small>（2R・約300個の小さな当たり）</small></li>
+    <li>合わせて<b>1/348.59</b> <small>（表記の「大当たり確率」）</small></li>
+    <li>RUSH中<b>1/99.9</b></li>
+  </ul>
+  <h3>図柄揃いのあと</h3>
+  <p>約1500個の当たりのあと、50%でDESTINY RUSH（ST144回転）に入り、50%は通常に戻ります。RUSH中の継続率は約77%です。</p>
+  <h3>RUSH中の出玉</h3>
+  <div class="table-scroll">
+    <table>
+      <tr><th>出玉</th><th>割合</th></tr>
+      <tr><td>約7500個</td><td>0.1%</td></tr>
+      <tr><td>約6300個</td><td>1.2%</td></tr>
+      <tr><td>約5100個</td><td>7.7%</td></tr>
+      <tr><td>約3900個</td><td>24.9%</td></tr>
+      <tr><td>約2700個</td><td>40.2%</td></tr>
+      <tr><td>約1500個</td><td>25.9%</td></tr>
+    </table>
+  </div>
+  <h3>遊タイム</h3>
+  <p>なし</p>
+  <p class="src" style="margin-top:10px;font-size:12px;color:var(--text-dim);">出典：<a href="https://www.p-world.co.jp/machine/database/10539" target="_blank" rel="noopener nofollow">P-WORLD</a>、<a href="https://pachiseven.jp/machines_v2/7448" target="_blank" rel="noopener nofollow">パチセブン</a>、<a href="https://1geki.jp/pachinko/e_takt_op_destiny/39/" target="_blank" rel="noopener nofollow">1GEKI</a></p>
+</section>
+
+<section class="panel">
   <h2>タクトオーパス デスティニーの元ネタ</h2>
   <p>takt op.（タクトオーパス）は、クラシック音楽の楽曲をモチーフにしたオリジナルのメディアミックス企画で、原作はDeNAと広井王子氏です。テレビアニメ「takt op.Destiny」は2021年10月にテレビ東京で放送が始まりました。制作はMAPPAとMADHOUSE、監督は伊藤祐毅氏です。</p>
   <p style="margin-top:10px;font-size:12px;color:var(--text-dim);">元ネタの出典：<a href="https://www.wikiwand.com/en/articles/Takt_Op" target="_blank" rel="noopener nofollow">Wikiwand「Takt Op」</a></p>
@@ -199,24 +233,6 @@
   <p style="margin-top:10px;font-size:12px;color:var(--text-dim);">
     ※たとえには、確率が計算で決まる出来事だけを使っています。
   </p>
-</section>
-
-<section class="panel">
-  <h2>1/1394.38という数字の読み方</h2>
-  <p>1,394回転回しても、まだ当たっていない確率は36.8%あります。
-     大当たりを引いている確率が50%を超えるのは、約967回転を回した時点です。</p>
-  <p>ハマったあとの当たりやすさや、「分母まで回せば当たる」という誤解については、
-     <a href="../articles/bunbo.html">分母の誤解の記事</a>と
-     <a href="../articles/hamari-dai.html">ハマり台の記事</a>で詳しく説明しています。</p>
-</section>
-
-<section class="panel">
-  <h2>ハマり確率をもっと知る</h2>
-  <ul class="others">
-    <li><a href="../articles/hamari-keisan.html"><span>ハマり確率の計算方法をやさしく解説</span></a></li>
-    <li><a href="../articles/bunbo.html"><span>分母まで回せば当たる？本当の当たりやすさ</span></a></li>
-    <li><a href="../articles/hamari-dai.html"><span>ハマり台は当たりやすい？数字で確かめる</span></a></li>
-  </ul>
 </section>
 
 <section class="panel">
@@ -245,6 +261,8 @@
 
 <script>
 var PROB = 1394.38;
+var basis = document.getElementById('basis');
+if(basis){ basis.addEventListener('change', function(){ PROB = parseFloat(basis.value); }); }
 var NAME = "タクトオーパス デスティニー";
 var PAGE = "https://pachi-tool.com/m/tact-opus.html";
 var TAGS = "#タクトオーパス #ハマり計算機 #パチンコ";

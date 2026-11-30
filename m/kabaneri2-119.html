@@ -82,6 +82,7 @@
 <header>
   <p class="eyebrow">HAMARI PROBABILITY</p>
   <h1>甲鉄城のカバネリ2<br>ハマり確率</h1>
+  <p class="origin-lead">2016年に放送が始まったオリジナルのテレビアニメ『甲鉄城のカバネリ』が元ネタの台です。</p>
   <div class="spec-bar">
     <span>大当たり確率 <b>1/119.8</b></span>
     <span>甘デジ</span>
@@ -179,6 +180,35 @@
 </section>
 
 <section class="panel">
+  <h2>甲鉄城のカバネリ2の大当たりの内訳</h2>
+  <ul class="bd-lines">
+    <li>通常時<b>1/119.8</b></li>
+    <li>RUSH中<b>1/89.7</b></li>
+    <li>RUSH突入率<b>約25.5%</b></li>
+    <li>RUSH<b>ST134回転</b> <small>（継続率 約78%）</small></li>
+  </ul>
+  <h3>通常時の大当たり</h3>
+  <div class="table-scroll">
+    <table>
+      <tr><th>出玉</th><th>割合</th><th>このあと</th></tr>
+      <tr><td>約300個</td><td>約25.5%</td><td>RUSH</td></tr>
+      <tr><td>約300個</td><td>約74.5%</td><td>通常</td></tr>
+    </table>
+  </div>
+  <h3>RUSH中の大当たり</h3>
+  <div class="table-scroll">
+    <table>
+      <tr><th>出玉</th><th>割合</th><th>このあと</th></tr>
+      <tr><td>約6400個（超輪廻ループ）</td><td>約5%</td><td>RUSH</td></tr>
+      <tr><td>約1500個</td><td>約95%</td><td>RUSH</td></tr>
+    </table>
+  </div>
+  <h3>遊タイム</h3>
+  <p>なし</p>
+  <p class="src" style="margin-top:10px;font-size:12px;color:var(--text-dim);">出典：<a href="https://www.p-world.co.jp/machine/database/10504" target="_blank" rel="noopener nofollow">P-WORLD</a>、<a href="https://pachiseven.jp/machines_v2/7404" target="_blank" rel="noopener nofollow">パチセブン</a></p>
+</section>
+
+<section class="panel">
   <h2>甲鉄城のカバネリ2の元ネタ</h2>
   <p>甲鉄城のカバネリは、2016年4月にフジテレビの「ノイタミナ」枠で放送が始まったオリジナルのテレビアニメです。制作はWIT STUDIO、監督は荒木哲郎氏で、2019年には劇場版「海門決戦」が公開されました。</p>
   <p style="margin-top:10px;font-size:12px;color:var(--text-dim);">元ネタの出典：<a href="https://ja.wikipedia.org/wiki/%E7%94%B2%E9%89%84%E5%9F%8E%E3%81%AE%E3%82%AB%E3%83%90%E3%83%8D%E3%83%AA" target="_blank" rel="noopener nofollow">Wikipedia「甲鉄城のカバネリ」</a></p>
@@ -199,24 +229,6 @@
   <p style="margin-top:10px;font-size:12px;color:var(--text-dim);">
     ※たとえには、確率が計算で決まる出来事だけを使っています。
   </p>
-</section>
-
-<section class="panel">
-  <h2>1/119.8という数字の読み方</h2>
-  <p>120回転回しても、まだ当たっていない確率は36.6%あります。
-     大当たりを引いている確率が50%を超えるのは、約83回転を回した時点です。</p>
-  <p>ハマったあとの当たりやすさや、「分母まで回せば当たる」という誤解については、
-     <a href="../articles/bunbo.html">分母の誤解の記事</a>と
-     <a href="../articles/hamari-dai.html">ハマり台の記事</a>で詳しく説明しています。</p>
-</section>
-
-<section class="panel">
-  <h2>ハマり確率をもっと知る</h2>
-  <ul class="others">
-    <li><a href="../articles/hamari-keisan.html"><span>ハマり確率の計算方法をやさしく解説</span></a></li>
-    <li><a href="../articles/bunbo.html"><span>分母まで回せば当たる？本当の当たりやすさ</span></a></li>
-    <li><a href="../articles/hamari-dai.html"><span>ハマり台は当たりやすい？数字で確かめる</span></a></li>
-  </ul>
 </section>
 
 <section class="panel">
@@ -245,6 +257,8 @@
 
 <script>
 var PROB = 119.8;
+var basis = document.getElementById('basis');
+if(basis){ basis.addEventListener('change', function(){ PROB = parseFloat(basis.value); }); }
 var NAME = "甲鉄城のカバネリ2";
 var PAGE = "https://pachi-tool.com/m/kabaneri2-119.html";
 var TAGS = "#カバネリ #ハマり計算機 #パチンコ";

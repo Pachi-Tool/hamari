@@ -82,6 +82,7 @@
 <header>
   <p class="eyebrow">HAMARI PROBABILITY</p>
   <h1>桃太郎電鉄<br>ハマり確率</h1>
+  <p class="origin-lead">1988年12月に発売されたゲーム『桃太郎電鉄』が元ネタの台です。</p>
   <div class="spec-bar">
     <span>大当たり確率 <b>1/89.8</b></span>
     <span>甘デジ</span>
@@ -179,6 +180,38 @@
 </section>
 
 <section class="panel">
+  <h2>桃太郎電鉄の大当たりの内訳</h2>
+  <ul class="bd-lines">
+    <li>通常時（設定1）<b>1/89.8</b></li>
+    <li>時短中・ST中（設定1）<b>1/60.3</b></li>
+    <li>電サポ<b>50回転 または 77回転 または 10000回転</b></li>
+  </ul>
+  <h3>通常時（ヘソ）の大当たり（全設定共通）</h3>
+  <div class="table-scroll">
+    <table>
+      <tr><th>出玉</th><th>割合</th><th>このあと</th></tr>
+      <tr><td>約400個（5R）</td><td>1%</td><td>ST（77回転）</td></tr>
+      <tr><td>約400個（5R）</td><td>99%</td><td>時短（50回転）</td></tr>
+    </table>
+  </div>
+  <h3>右打ち中（電チュー）の大当たり（設定1の値）</h3>
+  <p>右打ち中の大当たりは、設定が上がるほど出玉の多い当たりの割合が増えます。</p>
+  <div class="table-scroll">
+    <table>
+      <tr><th>出玉</th><th>次回継続・10000回転</th><th>ST・77回転</th></tr>
+      <tr><td>約800個（10R）</td><td>1.0%</td><td>11.5%</td></tr>
+      <tr><td>約640個（8R）</td><td>0.5%</td><td>12.0%</td></tr>
+      <tr><td>約480個（6R）</td><td>0.5%</td><td>12.0%</td></tr>
+      <tr><td>約400個（5R）</td><td>0.5%</td><td>12.0%</td></tr>
+      <tr><td>約320個（4R）</td><td>2.5%</td><td>47.5%</td></tr>
+    </table>
+  </div>
+  <h3>遊タイム</h3>
+  <p>通常時（低確率）で250回転消化すると、時短に入ります。</p>
+  <p class="src" style="margin-top:10px;font-size:12px;color:var(--text-dim);">出典：<a href="https://www.p-world.co.jp/machine/database/10575" target="_blank" rel="noopener nofollow">P-WORLD</a>、<a href="https://pachiseven.jp/machines_v2/7474" target="_blank" rel="noopener nofollow">パチセブン</a></p>
+</section>
+
+<section class="panel">
   <h2>桃太郎電鉄の元ネタ</h2>
   <p>桃太郎電鉄は、1988年12月にハドソンからファミリーコンピュータ向けに発売されたゲームです。電鉄会社の社長になって日本各地の物件を買い集め、総資産を競うボードゲーム形式で、ゲームの監督はさくまあきら氏です。</p>
   <p style="margin-top:10px;font-size:12px;color:var(--text-dim);">元ネタの出典：<a href="https://ja.wikipedia.org/wiki/%E6%A1%83%E5%A4%AA%E9%83%8E%E9%9B%BB%E9%89%84%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA" target="_blank" rel="noopener nofollow">Wikipedia「桃太郎電鉄シリーズ」</a></p>
@@ -199,24 +232,6 @@
   <p style="margin-top:10px;font-size:12px;color:var(--text-dim);">
     ※たとえには、確率が計算で決まる出来事だけを使っています。
   </p>
-</section>
-
-<section class="panel">
-  <h2>1/89.8という数字の読み方</h2>
-  <p>90回転回しても、まだ当たっていない確率は36.5%あります。
-     大当たりを引いている確率が50%を超えるのは、約62回転を回した時点です。</p>
-  <p>ハマったあとの当たりやすさや、「分母まで回せば当たる」という誤解については、
-     <a href="../articles/bunbo.html">分母の誤解の記事</a>と
-     <a href="../articles/hamari-dai.html">ハマり台の記事</a>で詳しく説明しています。</p>
-</section>
-
-<section class="panel">
-  <h2>ハマり確率をもっと知る</h2>
-  <ul class="others">
-    <li><a href="../articles/hamari-keisan.html"><span>ハマり確率の計算方法をやさしく解説</span></a></li>
-    <li><a href="../articles/bunbo.html"><span>分母まで回せば当たる？本当の当たりやすさ</span></a></li>
-    <li><a href="../articles/hamari-dai.html"><span>ハマり台は当たりやすい？数字で確かめる</span></a></li>
-  </ul>
 </section>
 
 <section class="panel">
@@ -245,6 +260,8 @@
 
 <script>
 var PROB = 89.8;
+var basis = document.getElementById('basis');
+if(basis){ basis.addEventListener('change', function(){ PROB = parseFloat(basis.value); }); }
 var NAME = "桃太郎電鉄";
 var PAGE = "https://pachi-tool.com/m/momotetsu.html";
 var TAGS = "#桃鉄 #ハマり計算機 #パチンコ";

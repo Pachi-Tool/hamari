@@ -82,6 +82,7 @@
 <header>
   <p class="eyebrow">HAMARI PROBABILITY</p>
   <h1>中森明菜・歌姫伝説<br>ハマり確率</h1>
+  <p class="origin-lead">1982年に「スローモーション」でデビューした歌手・中森明菜さんが元ネタの台です。</p>
   <div class="spec-bar">
     <span>大当たり確率 <b>1/319.7</b></span>
     <span>ミドル</span>
@@ -176,6 +177,29 @@
 </section>
 
 <section class="panel">
+  <h2>中森明菜・歌姫伝説の大当たりの内訳</h2>
+  <ul class="bd-lines">
+    <li>通常時<b>1/319.7</b></li>
+    <li>ST中<b>1/85.6</b></li>
+    <li>ST<b>100回転</b> <small>（継続率 約70%（残保留4個での引き戻しを含む））</small></li>
+    <li>時短<b>100回転</b> <small>（時短込みの継続率 約78%）</small></li>
+  </ul>
+  <h3>大当たりの振り分け</h3>
+  <p>どの大当たりのあとも、STに入ります。ヘソの割合は、通常時の当選時のラウンド振り分けを平均した数字です。</p>
+  <div class="table-scroll">
+    <table>
+      <tr><th>出玉</th><th>ヘソ（通常時）</th><th>電チュー（ST中）</th></tr>
+      <tr><td>約1500個（10R）</td><td>24%</td><td>34%</td></tr>
+      <tr><td>約700個（7R）</td><td>26%</td><td>33%</td></tr>
+      <tr><td>約400個（4R）</td><td>50%</td><td>33%</td></tr>
+    </table>
+  </div>
+  <h3>遊タイム</h3>
+  <p>なし</p>
+  <p class="src" style="margin-top:10px;font-size:12px;color:var(--text-dim);">出典：<a href="https://www.p-world.co.jp/machine/database/10541" target="_blank" rel="noopener nofollow">P-WORLD</a>、<a href="https://nana-press.com/kaiseki/machine/1231/" target="_blank" rel="noopener nofollow">ななプレス</a>、<a href="https://pachiseven.jp/machines_v2/7452" target="_blank" rel="noopener nofollow">パチセブン</a></p>
+</section>
+
+<section class="panel">
   <h2>中森明菜・歌姫伝説の元ネタ</h2>
   <p>中森明菜さんは、1982年5月に「スローモーション」でデビューした歌手です。2作目の「少女A」でブレイクし、「ミ・アモーレ」（1985年）と「DESIRE -情熱-」（1986年）で、日本レコード大賞を2年連続で受賞しました。</p>
   <p style="margin-top:10px;font-size:12px;color:var(--text-dim);">元ネタの出典：<a href="https://ja.wikipedia.org/wiki/%E4%B8%AD%E6%A3%AE%E6%98%8E%E8%8F%9C" target="_blank" rel="noopener nofollow">Wikipedia「中森明菜」</a></p>
@@ -196,24 +220,6 @@
   <p style="margin-top:10px;font-size:12px;color:var(--text-dim);">
     ※たとえには、確率が計算で決まる出来事だけを使っています。
   </p>
-</section>
-
-<section class="panel">
-  <h2>1/319.7という数字の読み方</h2>
-  <p>320回転回しても、まだ当たっていない確率は36.7%あります。
-     大当たりを引いている確率が50%を超えるのは、約222回転を回した時点です。</p>
-  <p>ハマったあとの当たりやすさや、「分母まで回せば当たる」という誤解については、
-     <a href="../articles/bunbo.html">分母の誤解の記事</a>と
-     <a href="../articles/hamari-dai.html">ハマり台の記事</a>で詳しく説明しています。</p>
-</section>
-
-<section class="panel">
-  <h2>ハマり確率をもっと知る</h2>
-  <ul class="others">
-    <li><a href="../articles/hamari-keisan.html"><span>ハマり確率の計算方法をやさしく解説</span></a></li>
-    <li><a href="../articles/bunbo.html"><span>分母まで回せば当たる？本当の当たりやすさ</span></a></li>
-    <li><a href="../articles/hamari-dai.html"><span>ハマり台は当たりやすい？数字で確かめる</span></a></li>
-  </ul>
 </section>
 
 <section class="panel">
@@ -242,6 +248,8 @@
 
 <script>
 var PROB = 319.7;
+var basis = document.getElementById('basis');
+if(basis){ basis.addEventListener('change', function(){ PROB = parseFloat(basis.value); }); }
 var NAME = "中森明菜・歌姫伝説";
 var PAGE = "https://pachi-tool.com/m/nakamori-akina.html";
 var TAGS = "#中森明菜 #ハマり計算機 #パチンコ";

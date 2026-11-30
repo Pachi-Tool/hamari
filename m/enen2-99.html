@@ -82,6 +82,7 @@
 <header>
   <p class="eyebrow">HAMARI PROBABILITY</p>
   <h1>炎炎ノ消防隊2 99ver.<br>ハマり確率</h1>
+  <p class="origin-lead">大久保篤氏の漫画が原作の『炎炎ノ消防隊』が元ネタの台です。</p>
   <div class="spec-bar">
     <span>大当たり確率 <b>1/99.9</b></span>
     <span>甘デジ</span>
@@ -179,6 +180,46 @@
 </section>
 
 <section class="panel">
+  <h2>炎炎ノ消防隊2 99ver.の大当たりの内訳</h2>
+  <ul class="bd-lines">
+    <li>通常時<b>1/99.9</b> <small>（図柄揃い確率）</small></li>
+    <li>右打ち中<b>1/23.8</b> <small>（右打ち時の実質確率）</small></li>
+    <li>トータルRUSH突入率<b>約60%</b></li>
+    <li>炎上RUSH<b>ST30回転</b> <small>（継続率 約77%）</small></li>
+    <li>アドラバースト<b>ST64回転</b> <small>（継続率 約95%）</small></li>
+  </ul>
+  <h3>通常時の大当たり</h3>
+  <div class="table-scroll">
+    <table>
+      <tr><th>出玉</th><th>割合</th><th>このあと</th></tr>
+      <tr><td>約900個</td><td>約1%</td><td>アドラバースト</td></tr>
+      <tr><td>約400個</td><td>約50%</td><td>炎上RUSH</td></tr>
+      <tr><td>約400個</td><td>約49%</td><td>命の呼吸チャレンジ</td></tr>
+    </table>
+  </div>
+  <h3>炎上RUSH中の大当たり</h3>
+  <div class="table-scroll">
+    <table>
+      <tr><th>出玉</th><th>割合</th><th>このあと</th></tr>
+      <tr><td>約900個</td><td>約1%</td><td>アドラバースト</td></tr>
+      <tr><td>約900個</td><td>約19%</td><td>炎上RUSH</td></tr>
+      <tr><td>約400個</td><td>約80%</td><td>炎上RUSH</td></tr>
+    </table>
+  </div>
+  <h3>アドラバースト中の大当たり</h3>
+  <div class="table-scroll">
+    <table>
+      <tr><th>出玉</th><th>割合</th></tr>
+      <tr><td>約900個</td><td>約20%</td></tr>
+      <tr><td>約400個</td><td>約80%</td></tr>
+    </table>
+  </div>
+  <h3>遊タイム</h3>
+  <p>なし</p>
+  <p class="src" style="margin-top:10px;font-size:12px;color:var(--text-dim);">出典：<a href="https://www.p-world.co.jp/machine/database/10544" target="_blank" rel="noopener nofollow">P-WORLD</a>、<a href="https://pachiseven.jp/machines_v2/7442" target="_blank" rel="noopener nofollow">パチセブン</a></p>
+</section>
+
+<section class="panel">
   <h2>炎炎ノ消防隊2 99ver.の元ネタ</h2>
   <p>炎炎ノ消防隊は、大久保篤氏の漫画で、2015年に講談社の「週刊少年マガジン」で連載が始まりました。テレビアニメは2019年に放送が始まっています。</p>
   <p style="margin-top:10px;font-size:12px;color:var(--text-dim);">元ネタの出典：<a href="https://ja.wikipedia.org/wiki/%E7%82%8E%E7%82%8E%E3%83%8E%E6%B6%88%E9%98%B2%E9%9A%8A" target="_blank" rel="noopener nofollow">Wikipedia「炎炎ノ消防隊」</a></p>
@@ -199,24 +240,6 @@
   <p style="margin-top:10px;font-size:12px;color:var(--text-dim);">
     ※たとえには、確率が計算で決まる出来事だけを使っています。
   </p>
-</section>
-
-<section class="panel">
-  <h2>1/99.9という数字の読み方</h2>
-  <p>100回転回しても、まだ当たっていない確率は36.6%あります。
-     大当たりを引いている確率が50%を超えるのは、約69回転を回した時点です。</p>
-  <p>ハマったあとの当たりやすさや、「分母まで回せば当たる」という誤解については、
-     <a href="../articles/bunbo.html">分母の誤解の記事</a>と
-     <a href="../articles/hamari-dai.html">ハマり台の記事</a>で詳しく説明しています。</p>
-</section>
-
-<section class="panel">
-  <h2>ハマり確率をもっと知る</h2>
-  <ul class="others">
-    <li><a href="../articles/hamari-keisan.html"><span>ハマり確率の計算方法をやさしく解説</span></a></li>
-    <li><a href="../articles/bunbo.html"><span>分母まで回せば当たる？本当の当たりやすさ</span></a></li>
-    <li><a href="../articles/hamari-dai.html"><span>ハマり台は当たりやすい？数字で確かめる</span></a></li>
-  </ul>
 </section>
 
 <section class="panel">
@@ -245,6 +268,8 @@
 
 <script>
 var PROB = 99.9;
+var basis = document.getElementById('basis');
+if(basis){ basis.addEventListener('change', function(){ PROB = parseFloat(basis.value); }); }
 var NAME = "炎炎ノ消防隊2 99ver.";
 var PAGE = "https://pachi-tool.com/m/enen2-99.html";
 var TAGS = "#炎炎ノ消防隊 #ハマり計算機 #パチンコ";

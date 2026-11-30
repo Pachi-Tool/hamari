@@ -82,6 +82,7 @@
 <header>
   <p class="eyebrow">HAMARI PROBABILITY</p>
   <h1>ワンパンマン2 99ver.<br>ハマり確率</h1>
+  <p class="origin-lead">ONE氏が連載を始めた漫画『ワンパンマン』が元ネタの台です。</p>
   <div class="spec-bar">
     <span>大当たり確率 <b>1/99.9</b></span>
     <span>甘デジ</span>
@@ -179,6 +180,29 @@
 </section>
 
 <section class="panel">
+  <h2>ワンパンマン2 99ver.の大当たりの内訳</h2>
+  <ul class="bd-lines">
+    <li>通常時<b>1/99.9</b></li>
+    <li>右打ち中<b>1/96.5</b> <small>（右打ち時の実質確率）</small></li>
+    <li>HERO RUSH突入率<b>40%</b> <small>（通常時の大当たりのうち）</small></li>
+    <li>HERO RUSH<b>ST66回転</b> <small>（継続率 約50%）</small></li>
+  </ul>
+  <h3>HERO RUSH中の大当たり</h3>
+  <p>どの大当たりのあとも、HERO RUSHに入ります。</p>
+  <div class="table-scroll">
+    <table>
+      <tr><th>出玉</th><th>割合</th></tr>
+      <tr><td>約5040個（正義執行5000BONUS）</td><td>約22%</td></tr>
+      <tr><td>約1120個（SUPER HERO BONUS）</td><td>約56%</td></tr>
+      <tr><td>出玉なし（REVERSE・STが66回転に戻る）</td><td>約22%</td></tr>
+    </table>
+  </div>
+  <h3>遊タイム</h3>
+  <p>なし</p>
+  <p class="src" style="margin-top:10px;font-size:12px;color:var(--text-dim);">出典：<a href="https://pachiseven.jp/machines_v2/7460" target="_blank" rel="noopener nofollow">パチセブン</a>、<a href="https://1geki.jp/pachinko/e_onepanman2_99/39/" target="_blank" rel="noopener nofollow">1GEKI</a></p>
+</section>
+
+<section class="panel">
   <h2>ワンパンマン2 99ver.の元ネタ</h2>
   <p>ワンパンマンは、ONE氏が2009年にウェブで連載を始めた漫画です。村田雄介氏の作画によるリメイクが2012年から「となりのヤングジャンプ」で連載され、テレビアニメは2015年秋に放送が始まりました（制作はマッドハウス、第2期は2019年4月から）。</p>
   <p style="margin-top:10px;font-size:12px;color:var(--text-dim);">元ネタの出典：<a href="https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%91%E3%83%B3%E3%83%9E%E3%83%B3" target="_blank" rel="noopener nofollow">Wikipedia「ワンパンマン」</a></p>
@@ -199,24 +223,6 @@
   <p style="margin-top:10px;font-size:12px;color:var(--text-dim);">
     ※たとえには、確率が計算で決まる出来事だけを使っています。
   </p>
-</section>
-
-<section class="panel">
-  <h2>1/99.9という数字の読み方</h2>
-  <p>100回転回しても、まだ当たっていない確率は36.6%あります。
-     大当たりを引いている確率が50%を超えるのは、約69回転を回した時点です。</p>
-  <p>ハマったあとの当たりやすさや、「分母まで回せば当たる」という誤解については、
-     <a href="../articles/bunbo.html">分母の誤解の記事</a>と
-     <a href="../articles/hamari-dai.html">ハマり台の記事</a>で詳しく説明しています。</p>
-</section>
-
-<section class="panel">
-  <h2>ハマり確率をもっと知る</h2>
-  <ul class="others">
-    <li><a href="../articles/hamari-keisan.html"><span>ハマり確率の計算方法をやさしく解説</span></a></li>
-    <li><a href="../articles/bunbo.html"><span>分母まで回せば当たる？本当の当たりやすさ</span></a></li>
-    <li><a href="../articles/hamari-dai.html"><span>ハマり台は当たりやすい？数字で確かめる</span></a></li>
-  </ul>
 </section>
 
 <section class="panel">
@@ -245,6 +251,8 @@
 
 <script>
 var PROB = 99.9;
+var basis = document.getElementById('basis');
+if(basis){ basis.addEventListener('change', function(){ PROB = parseFloat(basis.value); }); }
 var NAME = "ワンパンマン2 99ver.";
 var PAGE = "https://pachi-tool.com/m/onepunch2-99.html";
 var TAGS = "#ワンパンマン #ハマり計算機 #パチンコ";

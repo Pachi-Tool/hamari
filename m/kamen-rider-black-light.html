@@ -82,6 +82,7 @@
 <header>
   <p class="eyebrow">HAMARI PROBABILITY</p>
   <h1>仮面ライダーBLACK Light<br>ハマり確率</h1>
+  <p class="origin-lead">石ノ森章太郎氏が原作の特撮テレビドラマ『仮面ライダーBLACK』が元ネタの台です。</p>
   <div class="spec-bar">
     <span>大当たり確率 <b>1/129.9</b></span>
     <span>ライト</span>
@@ -179,6 +180,22 @@
 </section>
 
 <section class="panel">
+  <h2>仮面ライダーBLACK Lightの大当たりの内訳</h2>
+  <ul class="bd-lines">
+    <li>通常時<b>1/129.9</b></li>
+    <li>右打ち中<b>1/96.0</b> <small>（RUSH時の実質確率）</small></li>
+    <li>JUSTICE RUSH突入率<b>60%</b> <small>（通常時の大当たりのうち）</small></li>
+    <li>JUSTICE RUSH<b>ST120回転</b> <small>（継続率 約72%）</small></li>
+    <li>宿命BATTLE継続率<b>約65%</b> <small>（JUSTICE RUSH中の大当たりの25%で突入）</small></li>
+  </ul>
+  <h3>右打ち中の大当たり</h3>
+  <p>JUSTICE RUSH中の大当たりは、75%が約400個、25%が約400個＋宿命BATTLE当選です。宿命BATTLE中の大当たりは、すべて約400個です。通常時の大当たりの出玉は約240個です。</p>
+  <h3>遊タイム</h3>
+  <p>なし</p>
+  <p class="src" style="margin-top:10px;font-size:12px;color:var(--text-dim);">出典：<a href="https://pachiseven.jp/machines_v2/7491" target="_blank" rel="noopener nofollow">パチセブン</a>、<a href="https://1geki.jp/pachinko/e_kmnr_blacklight/39/" target="_blank" rel="noopener nofollow">1GEKI</a></p>
+</section>
+
+<section class="panel">
   <h2>仮面ライダーBLACK Lightの元ネタ</h2>
   <p>仮面ライダーBLACKは、石ノ森章太郎氏が原作の特撮テレビドラマで、1987年10月から1988年10月まで放送されました。仮面ライダーシリーズの8作目にあたります。</p>
   <p style="margin-top:10px;font-size:12px;color:var(--text-dim);">元ネタの出典：<a href="https://en.wikipedia.org/wiki/Kamen_Rider_Black" target="_blank" rel="noopener nofollow">Wikipedia（英語版）「Kamen Rider Black」</a></p>
@@ -199,24 +216,6 @@
   <p style="margin-top:10px;font-size:12px;color:var(--text-dim);">
     ※たとえには、確率が計算で決まる出来事だけを使っています。
   </p>
-</section>
-
-<section class="panel">
-  <h2>1/129.9という数字の読み方</h2>
-  <p>130回転回しても、まだ当たっていない確率は36.6%あります。
-     大当たりを引いている確率が50%を超えるのは、約90回転を回した時点です。</p>
-  <p>ハマったあとの当たりやすさや、「分母まで回せば当たる」という誤解については、
-     <a href="../articles/bunbo.html">分母の誤解の記事</a>と
-     <a href="../articles/hamari-dai.html">ハマり台の記事</a>で詳しく説明しています。</p>
-</section>
-
-<section class="panel">
-  <h2>ハマり確率をもっと知る</h2>
-  <ul class="others">
-    <li><a href="../articles/hamari-keisan.html"><span>ハマり確率の計算方法をやさしく解説</span></a></li>
-    <li><a href="../articles/bunbo.html"><span>分母まで回せば当たる？本当の当たりやすさ</span></a></li>
-    <li><a href="../articles/hamari-dai.html"><span>ハマり台は当たりやすい？数字で確かめる</span></a></li>
-  </ul>
 </section>
 
 <section class="panel">
@@ -245,6 +244,8 @@
 
 <script>
 var PROB = 129.9;
+var basis = document.getElementById('basis');
+if(basis){ basis.addEventListener('change', function(){ PROB = parseFloat(basis.value); }); }
 var NAME = "仮面ライダーBLACK Light";
 var PAGE = "https://pachi-tool.com/m/kamen-rider-black-light.html";
 var TAGS = "#仮面ライダーBLACK #ハマり計算機 #パチンコ";

@@ -79,6 +79,15 @@ th{background:rgba(255,45,120,.2);color:#fff;font-size:12px;}
 td:first-child{color:var(--lamp-gold);font-family:"DotGothic16",monospace;}
 table.analogy td.left{text-align:left;font-size:12.5px;line-height:1.65;}
 .panel p a{color:var(--neon-cyan);}
+.origin-lead{font-size:13px;color:var(--text-dim);line-height:1.7;margin:10px auto 0;max-width:34em;}
+.panel li a, .panel .src a{color:var(--neon-cyan);}
+.bd-lines{list-style:none;padding:0;margin:0 0 6px;}
+.bd-lines li{padding:7px 0;border-bottom:1px solid rgba(200,194,216,.16);font-size:14px;line-height:1.6;}
+.bd-lines b{color:var(--lamp-gold);font-family:"DotGothic16",monospace;font-size:15px;margin:0 4px;}
+.bd-lines small{color:var(--text-dim);font-size:12px;}
+.panel h3{font-size:14px;margin:16px 0 6px;color:var(--text);}
+.basis-row{margin:0 0 10px;}
+.basis-row select{width:100%;padding:10px;border-radius:8px;font-size:15px;}
 tr.mark td{background:rgba(255,200,50,.09);}
 
 /* 計算機 */

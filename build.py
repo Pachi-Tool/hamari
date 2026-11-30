@@ -179,6 +179,15 @@ th{background:rgba(255,45,120,.2);color:#fff;font-size:12px;}
 td:first-child{color:var(--lamp-gold);font-family:"DotGothic16",monospace;}
 table.analogy td.left{text-align:left;font-size:12.5px;line-height:1.65;}
 .panel p a{color:var(--neon-cyan);}
+.origin-lead{font-size:13px;color:var(--text-dim);line-height:1.7;margin:10px auto 0;max-width:34em;}
+.panel li a, .panel .src a{color:var(--neon-cyan);}
+.bd-lines{list-style:none;padding:0;margin:0 0 6px;}
+.bd-lines li{padding:7px 0;border-bottom:1px solid rgba(200,194,216,.16);font-size:14px;line-height:1.6;}
+.bd-lines b{color:var(--lamp-gold);font-family:"DotGothic16",monospace;font-size:15px;margin:0 4px;}
+.bd-lines small{color:var(--text-dim);font-size:12px;}
+.panel h3{font-size:14px;margin:16px 0 6px;color:var(--text);}
+.basis-row{margin:0 0 10px;}
+.basis-row select{width:100%;padding:10px;border-radius:8px;font-size:15px;}
 tr.mark td{background:rgba(255,200,50,.09);}
 
 /* 計算機 */
@@ -495,6 +504,46 @@ def spec_section(m, pool):
 """
 
 
+def breakdown_section(m):
+    """machines.json に breakdown（資料に載っている大当たりの内訳）がある機種だけ欄を出す。
+    資料に書いてある数字をそのまま並べる。こちらで計算して作った数字は入れない。"""
+    b = m.get("breakdown")
+    if not b:
+        return ""
+    parts = []
+    if b.get("lines"):
+        li = []
+        for lab, val, note in b["lines"]:
+            tail = f' <small>（{esc(note)}）</small>' if note else ""
+            li.append(f'    <li>{esc(lab)}<b>{esc(val)}</b>{tail}</li>')
+        parts.append('  <ul class="bd-lines">\n' + "\n".join(li) + "\n  </ul>")
+    for blk in b.get("blocks", []):
+        if blk.get("title"):
+            parts.append(f'  <h3>{esc(blk["title"])}</h3>')
+        if blk.get("text"):
+            parts.append(f'  <p>{esc(blk["text"])}</p>')
+        if blk.get("rows"):
+            th = "".join(f"<th>{esc(h)}</th>" for h in blk["head"])
+            tr = "\n".join("      <tr>" + "".join(f"<td>{esc(c)}</td>" for c in r) + "</tr>"
+                           for r in blk["rows"])
+            parts.append('  <div class="table-scroll">\n    <table>\n'
+                         f'      <tr>{th}</tr>\n{tr}\n    </table>\n  </div>')
+    if b.get("yutime"):
+        parts.append(f'  <h3>遊タイム</h3>\n  <p>{esc(b["yutime"])}</p>')
+    srcs = b.get("srcs") or []
+    if srcs:
+        links = "、".join(f'<a href="{esc(u)}" target="_blank" rel="noopener nofollow">{esc(n)}</a>'
+                         for n, u in srcs)
+        parts.append(f'  <p class="src" style="margin-top:10px;font-size:12px;color:var(--text-dim);">出典：{links}</p>')
+    body = "\n".join(parts)
+    return f"""
+<section class="panel">
+  <h2>{esc(m["short"])}の大当たりの内訳</h2>
+{body}
+</section>
+"""
+
+
 def origin_section(m):
     """machines.json に origin（元ネタの説明文）がある機種だけ「元ネタ」の欄を出す"""
     if not m.get("origin"):
@@ -531,13 +580,41 @@ def build_page(m, others):
                 f"{rn}までの平均回転数・平均連チャン数を掲載。回転数を入れて計算もできます。")
 
     # 早見表
+    alt = m.get("alt")   # 合算確率の台：数え方が2通りあるときだけ使う
     rows = []
     for s in TABLE_SPINS:
         r = hamari_rate(prob, s)
         cls = ' class="mark"' if s in (1000, 2000) else ""
-        rows.append(f"      <tr{cls}><td>{s:,}回転</td><td>{fmt_pct(r)}</td>"
-                    f"<td>{fmt_one_in(r)}</td></tr>")
+        if alt:
+            r2 = hamari_rate(alt["prob"], s)
+            rows.append(f"      <tr{cls}><td>{s:,}回転</td>"
+                        f"<td>{fmt_pct(r)}<br><small>{fmt_one_in(r)}</small></td>"
+                        f"<td>{fmt_pct(r2)}<br><small>{fmt_one_in(r2)}</small></td></tr>")
+        else:
+            rows.append(f"      <tr{cls}><td>{s:,}回転</td><td>{fmt_pct(r)}</td>"
+                        f"<td>{fmt_one_in(r)}</td></tr>")
     table_rows = "\n".join(rows)
+    if alt:
+        table_head = (f"<tr><th>ハマり回転数</th><th>{esc(alt['main_label'])}<br>（1/{prob}）</th>"
+                      f"<th>{esc(alt['alt_label'])}<br>（1/{alt['prob']}）</th></tr>")
+        table_note = (f"※数字は「そこまで当たらない確率」と、その下に「遭遇する頻度」（大当たり何回に1度出会うか）です。"
+                      f"{esc(alt['why'])}")
+        basis_html = (f'  <div class="basis-row"><label for="basis">どちらの確率で数えるか</label>\n'
+                      f'  <select id="basis">\n'
+                      f'    <option value="{prob}">{esc(alt["main_label"])}（1/{prob}）</option>\n'
+                      f'    <option value="{alt["prob"]}">{esc(alt["alt_label"])}（1/{alt["prob"]}）</option>\n'
+                      f'  </select></div>\n')
+        spec_bar_html = (f'<span>{esc(alt["main_name"])} <b>1/{prob}</b></span>\n    '
+                         f'<span>{esc(alt["alt_name"])} <b>1/{alt["prob"]}</b></span>')
+    else:
+        table_head = "<tr><th>ハマり回転数</th><th>そこまで当たらない確率</th><th>遭遇する頻度</th></tr>"
+        table_note = (f"※通常時の大当たり確率1/{prob}をもとにした理論値です。"
+                      f"「遭遇する頻度」は、大当たり何回に1度そのハマりに出会うかの目安です。")
+        basis_html = ""
+        spec_bar_html = f'<span>大当たり確率 <b>1/{prob}</b></span>'
+    lead_html = ""
+    if m.get("lead"):
+        lead_html = f'\n  <p class="origin-lead">{esc(m["lead"])}</p>'
 
     # この機種ならではの数値
     r_at_prob = hamari_rate(prob, round(prob))
@@ -569,7 +646,7 @@ def build_page(m, others):
         cta_pixel = CTA_PIXEL
 
     # スペックから計算したセクション（データがある機種だけ）
-    spec_html = spec_section(m, others + [m]) + origin_section(m)
+    spec_html = spec_section(m, others + [m]) + breakdown_section(m) + origin_section(m)
     analogy_html = analogy_section(m)
     compare_json = json.dumps([[d, l, c] for d, l, c in ANALOGIES], ensure_ascii=False)
 
@@ -679,9 +756,9 @@ def build_page(m, others):
 
 <header>
   <p class="eyebrow">HAMARI PROBABILITY</p>
-  <h1>{esc(short)}<br>ハマり確率</h1>
+  <h1>{esc(short)}<br>ハマり確率</h1>{lead_html}
   <div class="spec-bar">
-    <span>大当たり確率 <b>1/{prob}</b></span>
+    {spec_bar_html}
     <span>{esc(m.get('type',''))}</span>
     <span>{esc(m.get('maker',''))}</span>
   </div>
@@ -689,7 +766,7 @@ def build_page(m, others):
 
 <section class="panel calc">
   <h2>ハマり回転数を入れて計算する</h2>
-  <label for="spin">{esc(short)}で何回転ハマったか</label>
+{basis_html}  <label for="spin">{esc(short)}で何回転ハマったか</label>
   <input type="number" id="spin" value="1000" min="1" step="1" inputmode="numeric">
   <button id="btn">計算する</button>
 
@@ -714,33 +791,15 @@ def build_page(m, others):
   <h2>回転数別 ハマり確率</h2>
   <div class="table-scroll">
     <table>
-      <tr><th>ハマり回転数</th><th>そこまで当たらない確率</th><th>遭遇する頻度</th></tr>
+      {table_head}
 {table_rows}
     </table>
   </div>
   <p style="margin-top:14px;font-size:12px;color:var(--text-dim);">
-    ※通常時の大当たり確率1/{prob}をもとにした理論値です。「遭遇する頻度」は、大当たり何回に1度そのハマりに出会うかの目安です。{note_html}
+    {table_note}{note_html}
   </p>
 </section>
 {spec_html}{analogy_html}
-<section class="panel">
-  <h2>1/{prob}という数字の読み方</h2>
-  <p>{round(prob):,}回転回しても、まだ当たっていない確率は{fmt_pct(r_at_prob)}あります。
-     大当たりを引いている確率が50%を超えるのは、約{half:,}回転を回した時点です。</p>
-  <p>ハマったあとの当たりやすさや、「分母まで回せば当たる」という誤解については、
-     <a href="../articles/bunbo.html">分母の誤解の記事</a>と
-     <a href="../articles/hamari-dai.html">ハマり台の記事</a>で詳しく説明しています。</p>
-</section>
-
-<section class="panel">
-  <h2>ハマり確率をもっと知る</h2>
-  <ul class="others">
-    <li><a href="../articles/hamari-keisan.html"><span>ハマり確率の計算方法をやさしく解説</span></a></li>
-    <li><a href="../articles/bunbo.html"><span>分母まで回せば当たる？本当の当たりやすさ</span></a></li>
-    <li><a href="../articles/hamari-dai.html"><span>ハマり台は当たりやすい？数字で確かめる</span></a></li>
-  </ul>
-</section>
-
 <section class="panel">
   <h2>1/{prob}に近い確率の機種</h2>
   <ul class="others">
@@ -760,6 +819,8 @@ def build_page(m, others):
 
 <script>
 var PROB = {prob};
+var basis = document.getElementById('basis');
+if(basis){{ basis.addEventListener('change', function(){{ PROB = parseFloat(basis.value); }}); }}
 var NAME = "{esc(short)}";
 var PAGE = "{SITE}m/{m['slug']}.html";
 var TAGS = "{tag_text}";

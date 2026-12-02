@@ -1,4 +1,4 @@
-/* パチスロ レア小役カウンター（機種切替つき） */
+/* パチスロ レア小役カウンター（機種切替つき・1ページ版） */
 (function () {
   var root = document.querySelector('.counter');
   if (!root) return;
@@ -215,7 +215,6 @@
     root.dataset.name = m.name;
     var title = m.name + ' ' + (m.suffix || 'レア小役合算・レア小役カウンター');
     if (titleEl) titleEl.textContent = title;
-    document.title = title;
     if (noteEl) noteEl.textContent = m.note || '';
     if (tagsEl) {
       tagsEl.innerHTML = [m.maker, m.type, m.intro].filter(Boolean)
@@ -230,8 +229,11 @@
       (m.type === 'Aタイプ' ? '小役' : 'レア小役') + 'カウント（▲で＋1／▼で−1）';
     load();
     renderCounts();
-    if (pushUrl && window.history && history.pushState) {
-      try { history.pushState({ slug: m.slug }, '', m.slug + '.html'); } catch (e) {}
+    // 選んだ機種を覚えておく（次に開いたとき、同じ機種から始める）
+    try { localStorage.setItem('slot-counter:last', m.slug); } catch (e) {}
+    // アドレスに機種を入れる（Xに投稿したリンクから同じ機種が開くように）
+    if (pushUrl && window.history && history.replaceState) {
+      try { history.replaceState({ slug: m.slug }, '', '?m=' + encodeURIComponent(m.slug)); } catch (e) {}
     }
   }
 
@@ -241,7 +243,6 @@
       if (m) { applyMachine(m, true); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     });
   }
-  window.addEventListener('popstate', function () { location.reload(); });
 
   /* ---------- 操作 ---------- */
   root.addEventListener('click', function (ev) {
@@ -310,6 +311,9 @@
   }
 
   /* ---------- 起動 ---------- */
-  var initial = bySlug(root.dataset.slug) || DATA[0];
+  var fromUrl = null, last = null;
+  try { fromUrl = new URLSearchParams(location.search).get('m'); } catch (e) {}
+  try { last = localStorage.getItem('slot-counter:last'); } catch (e) {}
+  var initial = bySlug(fromUrl) || bySlug(last) || bySlug(root.dataset.slug) || DATA[0];
   if (initial) applyMachine(initial, false);
 })();

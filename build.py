@@ -11,6 +11,7 @@ machines.json を読んで、機種ごとのページと sitemap.xml を生成�
   sitemap.xml     全ページを載せたサイトマップ（articles/ の解説記事も含む）
 """
 
+import hashlib
 import json
 import math
 import os
@@ -149,7 +150,7 @@ header{text-align:center;padding:18px 0 20px;}
   letter-spacing:.25em;font-size:11px;margin:0 0 10px;}
 h1{font-family:"Reggae One",cursive;font-size:clamp(21px,5vw,32px);
   margin:0;line-height:1.4;color:#fff;
-  text-shadow:0 0 8px var(--neon-pink),0 0 24px rgba(255,45,120,.6),0 3px 0 #7a0b39;}
+  text-shadow:0 3px 0 #7a0b39;}
 
 .spec-bar{
   display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0 0;
@@ -346,45 +347,18 @@ def analogy(one_in):
     return f"「{label}」（1/{d:,}）{tail}"
 
 
-def analogy_section(m):
-    """よく話題になる回転数のハマりを、身近な確率でたとえる表（静的に出す）"""
+def analogy_line(m):
+    """1000回転ハマりを、身近な確率でたとえる一文（ハマり表の下に出す）"""
     prob = m["prob"]
     short = esc(m["short"])
-    rows = []
-    for spin in (500, 1000, 1500, 2000):
-        r = hamari_rate(prob, spin)
-        yutime = m.get("yutime")
-        if yutime and spin > yutime:
-            text = f"遊タイム（低確率{yutime}回転で発動）があるため、実際にはほぼ起こりません"
-        elif r >= 0.5:
-            text = "よくあるハマりなので、たとえるまでもありません"
-        else:
-            text = analogy(1 / r)
-        rows.append(f"      <tr><td>{spin:,}回転</td><td>{fmt_pct(r)}</td>"
-                    f"<td>{fmt_freq(r)}</td><td class=\"left\">{text}</td></tr>")
-    r1000 = hamari_rate(prob, 1000)
     if m.get("yutime"):
-        lead = (f"{short}（1/{prob}）には、低確率を{m['yutime']}回転消化すると発動する遊タイムがあります。"
-                "下の表は遊タイムを考えない場合の確率で、遊タイムの回転数を超えるハマりは実際にはほぼ起こりません。")
-    else:
-        lead = (f"{short}（1/{prob}）で1000回転ハマるのは、{analogy(1 / r1000)}です。"
-                if r1000 < 0.5 else
-                f"{short}（1/{prob}）では、1000回転ハマりも珍しくありません。")
-    return f"""
-<section class="panel">
-  <h2>{short}のハマりを身近な確率でたとえると</h2>
-  <p>{lead}</p>
-  <div class="table-scroll">
-    <table class="analogy">
-      <tr><th>ハマり</th><th>起こる確率</th><th>頻度</th><th>たとえると</th></tr>
-{chr(10).join(rows)}
-    </table>
-  </div>
-  <p style="margin-top:10px;font-size:12px;color:var(--text-dim);">
-    ※たとえには、確率が計算で決まる出来事だけを使っています。
-  </p>
-</section>
-"""
+        return (f"{short}（1/{prob}）には、低確率を{m['yutime']}回転消化すると発動する遊タイムがあります。"
+                "上の表は遊タイムを考えない場合の確率で、遊タイムの回転数を超えるハマりは実際にはほぼ起こりません。")
+    r1000 = hamari_rate(prob, 1000)
+    if r1000 >= 0.5:
+        return f"{short}（1/{prob}）では、1000回転ハマりも珍しくありません。"
+    return (f"{short}（1/{prob}）で1000回転ハマるのは、{analogy(1 / r1000)}です。"
+            "（たとえには、確率が計算で決まる出来事だけを使っています）")
 
 
 # ---------------------------------------------------------------
@@ -448,28 +422,6 @@ def spec_section(m, pool):
         parts[-1] += (f"\n     初当たりから数えると、{rn}に入ってさらに10連以上する確率は{fmt_pct(x)}"
                       f"（初当たり約{1 / x:,.0f}回に1回）です。")
     parts[-1] += "</p>"
-
-    # サイト内の比較（スペックを載せている機種の中での順位）
-    ranked = sorted([o for o in pool if has_spec(o)], key=lambda o: -float(o["rush_cont"]))
-    if len(ranked) >= 3:
-        higher = [o for o in ranked if float(o["rush_cont"]) > cont]
-        rank = len(higher) + 1
-        lower = [o for o in ranked if float(o["rush_cont"]) < cont]
-        near = []
-        if higher:
-            o = higher[-1]
-            near.append(f'すぐ上は<a href="./{o["slug"]}.html">{esc(o["short"])}</a>（{num(float(o["rush_cont"]))}%）')
-        if lower:
-            o = lower[0]
-            near.append(f'すぐ下は<a href="./{o["slug"]}.html">{esc(o["short"])}</a>（{num(float(o["rush_cont"]))}%）')
-        near_text = ("、".join(near) + "です。") if near else ""
-        ties = [o for o in ranked if float(o["rush_cont"]) == cont and o["slug"] != m["slug"]]
-        if ties:
-            near_text += "同じ継続率の機種は、" + "、".join(
-                f'<a href="./{o["slug"]}.html">{esc(o["short"])}</a>' for o in ties) + "です。"
-        parts.append(f"""  <h3>ほかの機種と比べると</h3>
-  <p>当サイトでスペックを載せている{len(ranked)}機種のうち、{short}の継続率{num(cont)}%は
-     {rank}番目に高い数字です。{near_text}</p>""")
 
     # ひとこと
     if m.get("comment"):
@@ -569,7 +521,7 @@ def build_page(m, others):
 
     title = f"{short}のハマり確率｜1/{prob}で何回転ハマるとどのくらい珍しいのか"
     desc = (f"{name}（大当たり確率1/{prob}）のハマり確率early表。"
-            f"100回転から3000回転まで、そのハマりが何％の確率で起こるのか、"
+            f"100回転から3000回転まで、そのハマりが何%の確率で起こるのか、"
             f"何回に1度の出来事なのかを一覧で確認できます。回転数を入れて計算もできます。")
     desc = desc.replace("early", "早見")
     if has_spec(m):
@@ -638,16 +590,16 @@ def build_page(m, others):
     goods_url = (m.get("goods_url") or "").strip()
     if goods_url:
         cta_href = goods_url
-        cta_text = f"{emoji_text}{esc(short)}のグッズを見る"
+        cta_text = f"{esc(short)}のグッズを見る"
         cta_pixel = ""
     else:
         cta_href = CTA_LINK
-        cta_text = "🎁 アニメ・ゲームのグッズを探す"
+        cta_text = "アニメ・ゲームのグッズを探す"
         cta_pixel = CTA_PIXEL
 
     # スペックから計算したセクション（データがある機種だけ）
-    spec_html = spec_section(m, others + [m]) + breakdown_section(m) + origin_section(m)
-    analogy_html = analogy_section(m)
+    spec_html = breakdown_section(m) + spec_section(m, others + [m]) + origin_section(m)
+    analogy_html = ""
     compare_json = json.dumps([[d, l, c] for d, l, c in ANALOGIES], ensure_ascii=False)
 
     # 他機種へのリンク（確率が近い機種を8つ。全機種の一覧はトップページにある）
@@ -755,7 +707,6 @@ def build_page(m, others):
 <p class="crumb"><a href="../">ハマり確率計算機</a> ／ {esc(short)}</p>
 
 <header>
-  <p class="eyebrow">HAMARI PROBABILITY</p>
   <h1>{esc(short)}<br>ハマり確率</h1>{lead_html}
   <div class="spec-bar">
     {spec_bar_html}
@@ -771,7 +722,7 @@ def build_page(m, others):
   <button id="btn">計算する</button>
 
   <div id="out">
-    <div class="lbl">この ハマリ が 起こる 確率</div>
+    <div class="lbl">このハマりが起こる確率</div>
     <div class="big"><span id="pct">--</span></div>
     <div class="sub" id="oneIn">--</div>
     <div class="cmp" id="cmp"></div>
@@ -795,7 +746,8 @@ def build_page(m, others):
 {table_rows}
     </table>
   </div>
-  <p style="margin-top:14px;font-size:12px;color:var(--text-dim);">
+  <p style="margin-top:14px;">{analogy_line(m)}</p>
+  <p style="margin-top:10px;font-size:12px;color:var(--text-dim);">
     {table_note}{note_html}
   </p>
 </section>
@@ -811,7 +763,7 @@ def build_page(m, others):
 <footer>
   <p>本ページの数値は確率計算による理論値です。実際の遊技結果を保証するものではありません。<br>
      スペックは変更される場合があります。正確な情報はメーカー公式をご確認ください。<br>
-     遊技は20歳以上・自己資金の範囲内でお楽しみください。</p>
+     18歳未満の方は遊技できません。遊技は自己資金の範囲内でお楽しみください。</p>
   <p style="margin-top:12px;"><a href="../privacy.html">プライバシーポリシー</a> ／ <a href="../about.html">運営者情報</a> ／ <a href="../contact.html">お問い合わせ</a></p>
 </footer>
 
@@ -907,10 +859,11 @@ def build_news(data, targets, limit=10):
         if d and d <= TODAY:
             groups.setdefault(d, []).append(m)
     for d, ms in groups.items():
-        names = "、".join(f'<a href="./m/{x["slug"]}.html">{esc(x["short"])}</a>' for x in ms[:3])
-        more = f" ほか{len(ms) - 3}機種" if len(ms) > 3 else ""
+        shown = ms if len(ms) <= 4 else ms[:3]   # 4機種までは全部、5機種以上は3機種＋「ほか○機種」
+        names = "、".join(f'<a href="./m/{x["slug"]}.html">{esc(x["short"])}</a>' for x in shown)
+        more = f" ほか{len(ms) - 3}機種" if len(ms) > 4 else ""
         mo, da = int(d[5:7]), int(d[8:10])
-        items.append((d, "新台", f"{mo}/{da}導入の{names}{more}のハマり確率ページ"))
+        items.append((d, "新台", f"{mo}/{da}導入の{names}{more}のハマり確率ページを追加しました。"))
     items.sort(key=lambda x: x[0], reverse=True)
     lis = "\n".join(
         f'    <li><time datetime="{d}">{d.replace("-", ".")}</time>'
@@ -1008,11 +961,37 @@ def main():
     for m in targets:
         urls.append((f"{SITE}m/{m['slug']}.html", "monthly", "0.8"))
 
-    body = "\n".join(
-        f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{TODAY}</lastmod>\n"
-        f"    <changefreq>{c}</changefreq>\n    <priority>{p}</priority>\n  </url>"
-        for u, c, p in urls
-    )
+    # トップページのリンク一覧（サイトマップの更新日を正しく出すため、先に作る）
+    update_index(targets, build_news(data, targets))
+
+    # 更新日（lastmod）は、ページの中身が前回から変わったときだけ今日にする。
+    # 前回の中身の目印（ハッシュ）は sitemap.xml の中にコメントとして残しておく。
+    prev = {}
+    if os.path.exists("sitemap.xml"):
+        old_xml = open("sitemap.xml", encoding="utf-8").read()
+        for blk in re.findall(r"<url>(.*?)</url>", old_xml, re.S):
+            loc = re.search(r"<loc>(.*?)</loc>", blk)
+            lm = re.search(r"<lastmod>(.*?)</lastmod>", blk)
+            hh = re.search(r"<!-- h:([0-9a-f]+) -->", blk)
+            if loc and lm:
+                prev[loc.group(1)] = (lm.group(1), hh.group(1) if hh else None)
+
+    def page_file(u):
+        rel = u[len(SITE):]
+        if rel == "" or rel.endswith("/"):
+            rel += "index.html"
+        return rel
+
+    entries = []
+    for u, c, p in urls:
+        fpath = page_file(u)
+        h = hashlib.sha256(open(fpath, "rb").read()).hexdigest()[:12] if os.path.exists(fpath) else ""
+        old_lm, old_h = prev.get(u, (None, None))
+        lastmod = old_lm if (old_h and old_h == h) else TODAY
+        entries.append(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{lastmod}</lastmod>\n"
+                       f"    <changefreq>{c}</changefreq>\n    <priority>{p}</priority>\n"
+                       f"    <!-- h:{h} -->\n  </url>")
+    body = "\n".join(entries)
     with open("sitemap.xml", "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -1021,9 +1000,6 @@ def main():
     # テキスト形式のサイトマップ（1行1URL。XMLとは別経路の予備）
     with open("sitemap.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(u for u, _, _ in urls) + "\n")
-
-    # トップページのリンク一覧
-    update_index(targets, build_news(data, targets))
 
     print(f"\n完了: {len(targets)}ページ生成 / sitemap.xml に{len(urls)}件を登録")
 

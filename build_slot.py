@@ -58,6 +58,7 @@ HEAD = """<!DOCTYPE html>
 
 FOOT = """
 <footer class="site">
+  <p class="foot-note">18歳未満の方は遊技できません。遊技は自己資金の範囲内でお楽しみください。</p>
   <a href="__SLOT_HOME__">レア小役カウンター トップ</a>
   <a href="__HOME__">ハマり確率計算機</a>
   <a href="__PRIVACY__">プライバシーポリシー</a>

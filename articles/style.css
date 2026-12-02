@@ -36,8 +36,9 @@ header{text-align:center;padding:18px 0 14px;}
 .eyebrow{font-family:"DotGothic16",monospace;color:var(--neon-cyan);
   letter-spacing:.25em;font-size:11px;margin:0 0 10px;}
 h1{font-family:"Reggae One",cursive;font-size:clamp(21px,5vw,30px);margin:0;line-height:1.45;color:#fff;
-  text-shadow:0 0 8px var(--neon-pink),0 0 24px rgba(255,45,120,.6),0 3px 0 #7a0b39;}
+  text-shadow:0 3px 0 #7a0b39;}
 .date{font-size:12px;color:var(--text-dim);margin:12px 0 0;}
+.date a{color:var(--text-dim);}
 
 .lead{font-size:15px;color:#e6e0f2;margin:10px 0 0;}
 .toc{background:rgba(255,255,255,.04);border:1px solid rgba(200,194,216,.22);

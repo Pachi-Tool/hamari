@@ -4,10 +4,12 @@
 slot_machines.json から スロット「レア小役カウンター」ページを自動生成する。
 
 出力:
-  slot/index.html        機種一覧
-  slot/m/<slug>.html     機種ごとのカウンターページ
+  slot/index.html        カウンター（1ページ。機種はページ内で選ぶ）
   slot/machines-data.js  全機種データ（ページ内の機種切替に使用）
   slot/sitemap.xml       スロット用サイトマップ
+
+2026-12-02：機種ごとのページ（slot/m/<slug>.html）はやめて、1ページにまとめた。
+このスクリプトを動かすと、残っている slot/m/ のページは削除する。
 
 slot/style.css と slot/counter.js は固定ファイル（このスクリプトでは触らない）。
 使い方:  python build_slot.py
@@ -16,11 +18,6 @@ import json
 import os
 import html
 from datetime import date
-
-# 機種ページ（slot/m/*.html）を検索に出さない設定。
-# True  … 機種ページに noindex を付け、サイトマップからも外す（トップの slot/ は検索に残す）
-# False … 元に戻す（全ページを検索に出す）
-MACHINE_PAGES_NOINDEX = True
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(ROOT, "slot_machines.json")
@@ -262,33 +259,33 @@ def machine_select(machines, current_slug):
 
 # ---------------- ページ生成 ----------------
 
-def build_machine_page(machine, cfg, machines):
+def build_index(cfg, machines):
+    """カウンターを1ページで出す。機種はプルダウンで切り替える（counter.js）。"""
     base = cfg["base_url"] + cfg["section_path"]
-    name = machine["name"]
-    suffix = machine.get("suffix", "レア小役合算・レア小役カウンター")
-    is_a = machine.get("type") == "Aタイプ"
-    title = f'{name} {suffix}'
-    role_names = "・".join(r["name"] for r in machine["roles"][:4])
-    if is_a:
-        desc = (f'{name} の小役（{role_names}など）を▲▼ボタンのタップで1回ずつカウント。'
-                f'ボーナス合算とぶどう・小役の出現率（1/○○）を自動計算し、設定別の解析値と見比べられます。')
-    else:
-        desc = (f'{name} のレア小役（{role_names}など）を▲▼ボタンのタップで1回ずつカウント。'
-                f'合算回数と出現率（1/○○）を自動計算します。設定差のあるレア小役も確認できます。')
-    canonical = f'{base}m/{machine["slug"]}.html'
-    cards = "".join(role_card(r) for r in machine["roles"])
-    has_diff = any(r.get("diff") and r.get("probs") for r in machine["roles"])
-    totals = totals_html(machine)
+    title = "スロット レア小役カウンター｜機種別のレア小役合算をタップで集計"
+    desc = ("パチスロのレア小役（チェリー・スイカ・チャンス目など）を▲▼のタップで1回ずつカウントし、"
+            "合算回数と出現率（1/○○）を自動計算できる無料ツールです。機種を選ぶとその機種のレア小役が並びます。")
+    at = [m for m in machines if not m["slug"].endswith("general") and m.get("type") != "Aタイプ"]
+    atype = [m for m in machines if not m["slug"].endswith("general") and m.get("type") == "Aタイプ"]
+    first = (at or machines)[0]   # はじめに表示する機種（前回選んだ機種があれば counter.js がそちらを出す）
+    is_a = first.get("type") == "Aタイプ"
     noun = "小役" if is_a else "レア小役"
+    has_diff = any(r.get("diff") and r.get("probs") for r in first["roles"])
     ref_heading = f"設定推測に使える{noun}" if has_diff else f"{noun}の出現率"
+    cards = "".join(role_card(r) for r in first["roles"])
 
-    body = f"""<h1 id="machine-title">{esc(title)}</h1>
-<div class="tagrow" id="machine-tags">{machine_tags(machine)}</div>
-<p class="lead" id="machine-note">{esc(machine.get("note", ""))}</p>
+    def names(lst):
+        return "、".join(esc(m["name"]) for m in lst)
 
-<section class="panel counter" data-slug="{esc(machine['slug'])}" data-name="{esc(name)}">
+    body = f"""<h1>スロット レア小役カウンター</h1>
+<p class="lead">レア小役を引くたびに▲をタップするだけ。各レア小役の回数・合算回数と、1/○○の出現率が自動で出ます。機種を選べば、その機種のレア小役（ジャグラー・ハナハナはBIG／REG／ぶどう）がそのまま並びます。</p>
+
+<section class="panel counter" data-slug="{esc(first['slug'])}" data-name="{esc(first['name'])}">
   <div class="label">機種</div>
-{machine_select(machines, machine["slug"])}
+{machine_select(machines, first["slug"])}
+  <h2 class="sub-h" id="machine-title">{esc(first['name'])} {esc(first.get("suffix", "レア小役合算・レア小役カウンター"))}</h2>
+  <div class="tagrow" id="machine-tags">{machine_tags(first)}</div>
+  <p class="note" id="machine-note">{esc(first.get("note", ""))}</p>
 
   <div class="label" style="margin-top:16px">総ゲーム数</div>
   <div class="games-row">
@@ -307,7 +304,7 @@ def build_machine_page(machine, cfg, machines):
 {cards}  </ul>
 
 <div id="totals">
-{totals}</div>
+{totals_html(first)}</div>
 
   <div class="actions">
     <button type="button" class="btn danger" id="reset">リセット</button>
@@ -329,92 +326,40 @@ def build_machine_page(machine, cfg, machines):
 
 <h2 id="ref-heading">{ref_heading}</h2>
 <div class="panel" id="ref-area">
-{settei_table(machine, noun)}
-{other_table(machine, noun)}
-{sources_html(machine)}
+{settei_table(first, noun)}
+{other_table(first, noun)}
+{sources_html(first)}
 </div>
 
 <h2>使い方</h2>
 <div class="panel">
-  <p class="note">1. 上の「機種」から打っている機種を選ぶと、その機種の{noun}が並びます。<br>
+  <p class="note">1. 上の「機種」から打っている機種を選ぶと、その機種のレア小役が並びます。<br>
   2. 打ち始めに「総ゲーム数」を入力します（あとから直しても確率は再計算されます）。<br>
-  3. {noun}を引くたびに、その役の <strong>▲</strong> をタップして1回ずつカウントします。押し間違えたら <strong>▼</strong> で戻せます。<br>
+  3. レア小役を引くたびに、その役の <strong>▲</strong> をタップして1回ずつカウントします。押し間違えたら <strong>▼</strong> で戻せます。<br>
   4. 各レア小役の出現率と、全レア小役を足した「レア小役合算」の確率が 1/○○ で自動表示されます。<br>
   5. カウントは機種ごとにこの端末へ自動保存されます。消したいときは「リセット」を2回押してください。</p>
-  <p class="note">※ レア小役は「レア役」「レア子役」と呼ばれることもありますが、どれも同じものを指します。{name}のレア役カウンター／レア子役カウンターとしてお使いください。</p>
-</div>
-
-<h2>他の機種を選ぶ</h2>
-<div class="panel"><p class="note">上のプルダウンで切り替えられます。<a href="../">機種一覧ページ</a>からも開けます。</p></div>
-"""
-    scripts = '<script src="../machines-data.js"></script>\n<script src="../counter.js"></script>'
-    robots = "noindex, follow" if MACHINE_PAGES_NOINDEX else "index, follow"
-    return (head(title, desc, canonical, "../style.css", "../../", "../", robots)
-            + body
-            + foot("../../", "../", "../../privacy.html", scripts))
-
-
-def build_index(cfg, machines):
-    base = cfg["base_url"] + cfg["section_path"]
-    title = "スロット レア小役カウンター｜機種別のレア小役合算をタップで集計"
-    desc = ("パチスロのレア小役（チェリー・スイカ・チャンス目など）を▲▼のタップで1回ずつカウントし、"
-            "合算回数と出現率（1/○○）を自動計算できる無料ツールです。機種を選ぶとその機種のレア小役が並びます。")
-    at = [m for m in machines if not m["slug"].endswith("general") and m.get("type") != "Aタイプ"]
-    atype = [m for m in machines if not m["slug"].endswith("general") and m.get("type") == "Aタイプ"]
-    gen = [m for m in machines if m["slug"].endswith("general")]
-
-    def items(lst):
-        out = ""
-        for m in lst:
-            sub = " / ".join([c for c in [m.get("maker"), m.get("type")] if c])
-            diff = [r["name"] for r in m["roles"] if r.get("diff")]
-            badge = f'<span class="m-badge">設定差：{esc("・".join(diff))}</span>' if diff else ""
-            out += f"""    <li><a href="m/{esc(m['slug'])}.html">
-      <div class="m-name">{esc(m['name'])}</div>
-      <div class="m-sub">{esc(sub) if sub else 'レア小役 ' + str(len(m['roles'])) + '種'}</div>{badge}</a></li>
-"""
-        return out
-    body = f"""<h1>スロット レア小役カウンター</h1>
-<p class="lead">レア小役を引くたびに▲をタップするだけ。各レア小役の回数・合算回数と、1/○○の出現率が自動で出ます。機種を選べば、その機種のレア小役（ジャグラー・ハナハナはBIG／REG／ぶどう）がそのまま並びます。</p>
-<h2>スマスロ・AT機</h2>
-<div class="panel">
-  <ul class="machines">
-{items(at)}  </ul>
-</div>
-
-<aside class="ad-block">
-  <span class="ad-label">PR</span>
-  <a href="https://px.a8.net/svt/ejp?a8mat=4BECGY+F6JY42+5FAA+5YZ75"
-     rel="sponsored nofollow noopener" target="_blank">
-    <img class="ad-banner" border="0" width="300" height="250" alt="アニメ・マンガ・ゲームのグッズ専門ショップ FaNeMa"
-         loading="lazy"
-         src="https://www25.a8.net/svt/bgt?aid=261009826918&amp;wid=001&amp;eno=01&amp;mid=s00000025309001003000&amp;mc=1">
-  </a>
-  <img border="0" width="1" height="1"
-       src="https://www14.a8.net/0.gif?a8mat=4BECGY+F6JY42+5FAA+5YZ75" alt="">
-</aside>
-
-<h2>ジャグラー・ハナハナ（Aタイプ）</h2>
-<div class="panel">
-  <ul class="machines">
-{items(atype)}  </ul>
   <p class="note">ジャグラー・ハナハナはBIG／REGとぶどう（ベル）をカウントできます。ボーナス合算とぶどう確率を設定別の解析値と見比べてください。</p>
+  <p class="note">※ レア小役は「レア役」「レア子役」と呼ばれることもありますが、どれも同じものを指します。</p>
 </div>
-<h2>機種が一覧にないとき</h2>
+
+<h2>選べる機種</h2>
 <div class="panel">
-  <ul class="machines">
-{items(gen)}  </ul>
+  <p class="note"><strong>スマスロ・AT機：</strong>{names(at)}</p>
+  <p class="note"><strong>ジャグラー・ハナハナ（Aタイプ）：</strong>{names(atype)}</p>
+  <p class="note">一覧にない機種は、プルダウンの「機種が一覧にないとき」から選んでください。</p>
 </div>
+
 <h2>このツールについて</h2>
 <div class="panel">
   <p class="note">総ゲーム数とレア小役の回数から、レア小役ごとの出現率と合算確率を計算します。
   カウントは機種ごとに端末のブラウザへ保存されるため、ページを閉じても残ります。<br>
-  なお、レア小役の出現率に設定差がある機種は多くありません。設定差が確認されている役は機種ページに明記しているので、そこを見比べてください。</p>
+  なお、レア小役の出現率に設定差がある機種は多くありません。設定差が確認されている役は「設定推測に使えるレア小役」の表に出るので、そこを見比べてください。</p>
 </div>
 """
+    scripts = '<script src="machines-data.js"></script>\n<script src="counter.js"></script>'
     return (head(title, desc, base, "style.css", "../", "./")
             + body
-            + foot("../", "./", "../privacy.html", ""))
+            + foot("../", "./", "../privacy.html", scripts))
 
 
 def build_data_js(machines):
@@ -437,8 +382,6 @@ def build_sitemap(cfg, machines):
     base = cfg["base_url"] + cfg["section_path"]
     today = date.today().isoformat()
     urls = [base]
-    if not MACHINE_PAGES_NOINDEX:
-        urls += [f"{base}m/{m['slug']}.html" for m in machines]
     body = "\n".join(
         f"  <url><loc>{esc(u)}</loc><lastmod>{today}</lastmod></url>" for u in urls)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -450,11 +393,16 @@ def main():
     with open(DATA, encoding="utf-8") as f:
         cfg = json.load(f)
     machines = [m for m in cfg["machines"] if m.get("page", True)]
-    os.makedirs(M_DIR, exist_ok=True)
 
-    for m in machines:
-        with open(os.path.join(M_DIR, m["slug"] + ".html"), "w", encoding="utf-8") as f:
-            f.write(build_machine_page(m, cfg, machines))
+    # 以前の機種ごとのページ（slot/m/）が残っていれば消す
+    removed = 0
+    if os.path.isdir(M_DIR):
+        for name in os.listdir(M_DIR):
+            if name.endswith(".html"):
+                os.remove(os.path.join(M_DIR, name))
+                removed += 1
+        if not os.listdir(M_DIR):
+            os.rmdir(M_DIR)
 
     with open(os.path.join(OUT_DIR, "index.html"), "w", encoding="utf-8") as f:
         f.write(build_index(cfg, machines))
@@ -462,7 +410,8 @@ def main():
         f.write(build_data_js(machines))
     with open(os.path.join(OUT_DIR, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(build_sitemap(cfg, machines))
-    print(f"完了: {len(machines)} 機種のページと一覧・データ・サイトマップを生成しました")
+    print(f"完了: {len(machines)} 機種のカウンター（1ページ）・データ・サイトマップを生成しました"
+          f"（古い機種ページを {removed} 件削除）")
 
 
 if __name__ == "__main__":

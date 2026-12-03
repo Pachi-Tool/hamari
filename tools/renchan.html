@@ -227,7 +227,8 @@ document.getElementById('btn').addEventListener('click', calc);
 
 // 機種リスト（スペックを載せている機種）
 fetch('../machines.json').then(function(r){ return r.json(); }).then(function(d){
-  d.machines.filter(function(m){ return m.page && m.rush_cont; })
+  var today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);  // 日本時間の今日
+  d.machines.filter(function(m){ return m.page && m.rush_cont && (!m.intro || m.intro <= today); })
     .sort(function(a, b){ return b.rush_cont - a.rush_cont; })
     .forEach(function(m){
       var o = document.createElement('option');

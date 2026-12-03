@@ -1159,7 +1159,11 @@ fetch('./machines.json')
     return res.json();
   })
   .then(function(data){
-    machines = data.machines || [];
+    // 日本時間の今日（導入日前の新台は、まだ候補に出さない）
+    var today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    machines = (data.machines || []).filter(function(m){
+      return m.type !== '—' && m.prob > 1 && (!m.intro || m.intro <= today);
+    });
     if(machines.length > 0) machineField.style.display = 'block';
   })
   .catch(function(){

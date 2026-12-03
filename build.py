@@ -16,10 +16,24 @@ import json
 import math
 import os
 import re
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 
 SITE = "https://pachi-tool.com/"
-TODAY = date.today().isoformat()
+# 日付は日本時間で数える（GitHub の自動実行は世界標準時で動くため）
+JST = timezone(timedelta(hours=9))
+TODAY = datetime.now(JST).date().isoformat()
+
+# 新台のページを、導入日の何日前から出すか。
+# 0 … 導入日の当日から出す（毎日 0:10 ごろの自動実行で出る）
+# 7 … 導入日の1週間前から出す
+SHOW_DAYS_BEFORE = 0
+PUBLISH_UNTIL = (datetime.now(JST).date() + timedelta(days=SHOW_DAYS_BEFORE)).isoformat()
+
+
+def is_published(m):
+    """ページを出す機種か。page が true で、導入日が来ている（または導入日がない）機種"""
+    intro = m.get("intro") or ""
+    return bool(m.get("page")) and (not intro or intro <= PUBLISH_UNTIL)
 
 # 早見表に出す回転数
 TABLE_SPINS = [100, 200, 300, 500, 700, 1000, 1200, 1500, 2000, 2500, 3000]
@@ -918,7 +932,7 @@ def main():
     data = json.load(open("machines.json", encoding="utf-8"))
     machines = data["machines"]
     # 新しい機種が上に来るように並べ替える
-    targets = sort_by_new([m for m in machines if m.get("page")])
+    targets = sort_by_new([m for m in machines if is_published(m)])
 
     os.makedirs("m", exist_ok=True)
 

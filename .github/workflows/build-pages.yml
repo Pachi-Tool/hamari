@@ -9,6 +9,9 @@ on:
       - 'slot_machines.json'
       - 'build_slot.py'
   workflow_dispatch:
+  # 毎日 0:10（日本時間）にも動かす。導入日が来た新台のページを、その日に自動で出すため
+  schedule:
+    - cron: '10 15 * * *'
 
 permissions:
   contents: write

@@ -7,6 +7,7 @@ https://pachi-tool.com/articles/bunbo.html
 https://pachi-tool.com/articles/hamari-dai.html
 https://pachi-tool.com/articles/hamari-keisan.html
 https://pachi-tool.com/articles/ichinichi.html
+https://pachi-tool.com/articles/onigakari2-kuchikomi.html
 https://pachi-tool.com/articles/type-hikaku.html
 https://pachi-tool.com/tools/renchan.html
 https://pachi-tool.com/m/umi4sp-blackplus.html
@@ -40,5 +41,5 @@ https://pachi-tool.com/m/tact-opus.html
 https://pachi-tool.com/m/umi-agnes-pe.html
 https://pachi-tool.com/m/sao-alicization.html
 https://pachi-tool.com/m/accel-world.html
-https://pachi-tool.com/m/umi5-black.html
 https://pachi-tool.com/m/lycoris.html
+https://pachi-tool.com/m/umi5-black.html

@@ -2,10 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://pachi-tool.com/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <!-- h:ed0400ab4256 -->
+    <!-- h:ce6593b979b3 -->
   </url>
   <url>
     <loc>https://pachi-tool.com/privacy.html</loc>
@@ -62,6 +62,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <!-- h:5c26fbfa5114 -->
+  </url>
+  <url>
+    <loc>https://pachi-tool.com/articles/onigakari2-kuchikomi.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <!-- h:6fdddc6217b0 -->
   </url>
   <url>
     <loc>https://pachi-tool.com/articles/type-hikaku.html</loc>
@@ -295,17 +302,17 @@
     <!-- h:05178966701d -->
   </url>
   <url>
+    <loc>https://pachi-tool.com/m/lycoris.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <!-- h:95c59a42c4cd -->
+  </url>
+  <url>
     <loc>https://pachi-tool.com/m/umi5-black.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <!-- h:99ab0513becd -->
-  </url>
-  <url>
-    <loc>https://pachi-tool.com/m/lycoris.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <!-- h:52481934d16c -->
   </url>
 </urlset>

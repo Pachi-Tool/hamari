@@ -8,6 +8,8 @@ on:
       - 'build.py'
       - 'slot_machines.json'
       - 'build_slot.py'
+      - 'build_articles.py'
+      - 'articles_src/**'
   workflow_dispatch:
   # 毎日 0:10（日本時間）にも動かす。導入日が来た新台のページを、その日に自動で出すため
   schedule:
@@ -29,6 +31,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: 解説記事を生成
+        run: python build_articles.py
+
       - name: ページを生成
         run: python build.py
 
@@ -39,10 +44,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add m/ index.html sitemap.xml sitemap.txt slot/
+          git add m/ index.html sitemap.xml sitemap.txt slot/ articles/
           if git diff --staged --quiet; then
             echo "変更なし。コミットはスキップします。"
           else
-            git commit -m "自動生成: 機種ページとサイトマップを更新"
+            git commit -m "自動生成: 機種ページ・解説記事・サイトマップを更新"
             git push
           fi

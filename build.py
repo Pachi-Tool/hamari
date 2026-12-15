@@ -527,6 +527,32 @@ def origin_section(m):
 """
 
 
+_ARTICLE_LINKS = None
+
+
+def articles_section(m):
+    """build_articles.py が作る articles/links.json を読み、この機種に関係する記事へのリンクを出す"""
+    global _ARTICLE_LINKS
+    if _ARTICLE_LINKS is None:
+        try:
+            _ARTICLE_LINKS = json.load(open("articles/links.json", encoding="utf-8"))
+        except (OSError, ValueError):
+            _ARTICLE_LINKS = {}
+    items = _ARTICLE_LINKS.get(m["slug"]) or []
+    if not items:
+        return ""
+    li = "\n".join(f'    <li><a style="color:var(--neon-cyan);" href="../articles/{esc(a["file"])}">{esc(a["title"])}</a></li>'
+                   for a in items[:5])
+    return f"""
+<section class="panel">
+  <h2>{esc(m["short"])}の解説記事</h2>
+  <ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.9;">
+{li}
+  </ul>
+</section>
+"""
+
+
 def build_page(m, others):
     prob = m["prob"]
     name = m["name"]
@@ -612,7 +638,8 @@ def build_page(m, others):
         cta_pixel = CTA_PIXEL
 
     # スペックから計算したセクション（データがある機種だけ）
-    spec_html = breakdown_section(m) + spec_section(m, others + [m]) + origin_section(m)
+    spec_html = (breakdown_section(m) + spec_section(m, others + [m]) + origin_section(m)
+                 + articles_section(m))
     analogy_html = ""
     compare_json = json.dumps([[d, l, c] for d, l, c in ANALOGIES], ensure_ascii=False)
 

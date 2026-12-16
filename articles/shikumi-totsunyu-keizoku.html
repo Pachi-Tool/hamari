@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>パチンコの突入率と継続率とは？違いと、連チャン・ハマりへの効き方を計算で解説</title>
+<meta name="description" content="パチンコのスペック表にある「突入率」と「継続率」の意味と違いを解説します。RUSHに入るまでの平均回転数、RUSHに入らないことが続く確率、平均連チャン数の求め方を、同じ1/319.7でも突入率と継続率が違う3機種の比較で説明します。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pachi-tool.com/articles/shikumi-totsunyu-keizoku.html">
+<meta property="og:title" content="パチンコの突入率と継続率とは？違いと、連チャン・ハマりへの効き方を計算で解説">
+<meta property="og:description" content="パチンコのスペック表にある「突入率」と「継続率」の意味と違いを解説します。RUSHに入るまでの平均回転数、RUSHに入らないことが続く確率、平均連チャン数の求め方を、同じ1/319.7でも突入率と継続率が違う3機種の比較で説明します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://pachi-tool.com/articles/shikumi-totsunyu-keizoku.html">
+<meta property="og:site_name" content="ハマり確率計算機">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://pachi-tool.com/articles/img/shikumi-totsunyu-keizoku.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Reggae+One&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "パチンコの突入率と継続率とは？違いと、連チャン・ハマりへの効き方を計算で解説",
+      "description": "パチンコのスペック表にある「突入率」と「継続率」の意味と違いを解説します。RUSHに入るまでの平均回転数、RUSHに入らないことが続く確率、平均連チャン数の求め方を、同じ1/319.7でも突入率と継続率が違う3機種の比較で説明します。",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "author": {
+        "@type": "Person",
+        "name": "han",
+        "url": "https://pachi-tool.com/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "PACHI-TOOL",
+        "url": "https://pachi-tool.com/"
+      },
+      "mainEntityOfPage": "https://pachi-tool.com/articles/shikumi-totsunyu-keizoku.html",
+      "inLanguage": "ja",
+      "image": "https://pachi-tool.com/articles/img/shikumi-totsunyu-keizoku.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ハマり確率計算機",
+          "item": "https://pachi-tool.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "解説記事",
+          "item": "https://pachi-tool.com/articles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "パチンコの突入率と継続率とは？違いと、連チャン・ハマりへの効き方を計算で解説",
+          "item": "https://pachi-tool.com/articles/shikumi-totsunyu-keizoku.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9907298996043161"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<!-- サイト共通ヘッダー -->
+<div class="site-bar">
+  <div class="site-bar-inner">
+    <a class="site-logo" href="../">PACHI-TOOL</a>
+    <nav class="site-nav">
+      <a href="../slot/">レア小役カウンター</a>
+      <a href="../">ハマり確率計算機</a>
+      <a href="../tools/renchan.html">継続率計算</a>
+      <a class="current" href="./">解説記事</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- generated: build_articles.py -->
+<p class="crumb"><a href="../">ハマり確率計算機</a> ／ <a href="./">解説記事</a> ／ <a href="./#shikumi">仕組みの解説</a></p>
+<header>
+  <p class="cat-chip"><a href="./#shikumi">仕組みの解説</a></p>
+  <h1>パチンコの突入率と継続率とは？<br>連チャンへの効き方を計算で解説</h1>
+  <p class="date">公開日：2026/12/17 ／ 運営者：<a href="../about.html">han</a></p>
+</header>
+<img class="title-img" src="img/shikumi-totsunyu-keizoku.png" width="1200" height="630" alt="パチンコの突入率と継続率とは？違いと、連チャン・ハマりへの効き方を計算で解説">
+<p class="lead">パチンコのスペック表には、大当たり確率のほかに「RUSH突入率55%」「継続率約77%」のような数字が並んでいます。どちらも連チャンに関わる数字ですが、意味はまったく違います。この記事では、突入率と継続率がそれぞれ何を表しているのか、そしてハマりや連チャンにどう効いてくるのかを、実際の機種の数字を使って計算します。</p>
+<nav class="toc"><p>この記事の内容</p><ol><li><a href="#s1">突入率とは：初当たりのうちRUSHに入る割合</a></li><li><a href="#s2">継続率とは：RUSHが次も続く割合</a></li><li><a href="#s3">同じ1/319.7でも、突入率と継続率でこれだけ違う</a></li><li><a href="#s4">2段階のRUSHとラッキートリガー</a></li><li><a href="#s5">まとめ</a></li><li><a href="#s6">出典</a></li></ol></nav>
+<section class="panel" id="s1">
+<h2>突入率とは：初当たりのうちRUSHに入る割合</h2>
+<p><strong>突入率</strong>は、通常時の大当たり（初当たり）のうち、RUSH（右打ちで当たりやすい状態）に入る割合です。突入率55%の台なら、初当たり100回のうち平均55回がRUSHに入り、残りの45回はRUSHに入らずに通常時へ戻ります。</p>
+<p>最近の台では、初当たりの一部がRUSHに直行し、残りは「チャレンジ」の演出に成功するとRUSHに入る、という作りが多くなっています。スペック表の突入率は、こうした流れをすべて合わせた数字です。</p>
+<h3>RUSHに入るまでの平均回転数</h3>
+<p>突入率がわかると、RUSHに入るまでに通常時を平均何回転回すかを計算できます。式は<strong>大当たり確率の分母 ÷ 突入率</strong>です。</p>
+<div class="table-scroll"><table class="fit"><tr><th>機種</th><th>大当たり確率</th><th>突入率</th><th>RUSHまでの平均回転数</th></tr><tr><td>中森明菜・歌姫伝説</td><td>1/319.7</td><td>100%</td><td>約320回転</td></tr><tr><td>エヴァ -319 RED-</td><td>1/319.7</td><td>75%</td><td>約426回転</td></tr><tr><td>リゼロ 鬼がかり2</td><td>1/349.9</td><td>55%</td><td>約636回転</td></tr><tr><td>甲鉄城のカバネリ2</td><td>1/119.8</td><td>25.5%</td><td>約470回転</td></tr><tr><td>アクセル・ワールド</td><td>1/184.6</td><td>23.4%</td><td>約789回転</td></tr></table></div>
+<p>甘デジのカバネリ2（1/119.8）でも、突入率が25.5%だと、RUSHまでの平均回転数はミドルのエヴァより多くなります。初当たりが軽い台でも、突入率が低いとRUSHは遠いということです。</p>
+<h3>RUSHに入らないことが続く確率</h3>
+<p>突入率が低い台では、「初当たりは引けるのにRUSHに入らない」ことが続きます。何回続けて入らないかの確率は、<strong>（1 − 突入率）を回数ぶん掛け算</strong>すれば出ます。</p>
+<div class="table-scroll"><table class="fit"><tr><th>突入率</th><th>2回続けて入らない</th><th>3回続けて入らない</th><th>5回続けて入らない</th></tr><tr><td>75%</td><td>6.25%</td><td>1.56%</td><td>0.10%</td></tr><tr><td>55%</td><td>20.3%</td><td>9.11%</td><td>1.85%</td></tr><tr><td>50%</td><td>25.0%</td><td>12.5%</td><td>3.13%</td></tr><tr><td>25%</td><td>56.3%</td><td>42.2%</td><td>23.7%</td></tr></table></div>
+<p>突入率50%の台では、2回続けてRUSHに入らないことが4回に1回あります。突入率25%の台では、5回続けて入らないことも約4回に1回起きます。「今日はRUSHに入らない」と感じるのは、珍しいことではありません。</p>
+</section>
+<section class="panel" id="s2">
+<h2>継続率とは：RUSHが次も続く割合</h2>
+<p><strong>継続率</strong>は、RUSHに入ったあと、次の大当たりを引いてRUSHがもう1回続く割合です。継続率77%なら、RUSH中に当たる（RUSHが続く）のが77%、当たらずに終わるのが23%です。</p>
+<h3>継続率はどうやって決まっているか</h3>
+<p>多くの台のRUSHは、決まった回転数の間だけ当たりやすくなる「ST」という作りです。この場合の継続率は、<strong>RUSH中の大当たり確率と、RUSHの回転数</strong>から計算できます。</p>
+<p>たとえばリゼロ 鬼がかり2は、RUSH中の大当たり確率が実質1/99.9で、RUSHは144回転です。144回転の間に1回も当たらない確率は（98.9/99.9）の144乗で約23.5%なので、継続率は約76.5%になります。スペック表の「約77%」は、この計算とほぼ一致します。</p>
+<h3>平均連チャン数の求め方</h3>
+<p>継続率から、RUSHに入ったときの平均連チャン数がわかります。RUSHに入った大当たりを1連と数えると、平均連チャン数は<strong>1 ÷（1 − 継続率）</strong>です。</p>
+<div class="table-scroll"><table class="fit"><tr><th>継続率</th><th>平均連チャン数</th><th>1連で終わる確率</th><th>半分のRUSHが終わるのは</th></tr><tr><td>50%</td><td>2.0連</td><td>50%</td><td>1連以内</td></tr><tr><td>65%</td><td>約2.9連</td><td>35%</td><td>2連以内</td></tr><tr><td>77%</td><td>約4.3連</td><td>23%</td><td>3連以内</td></tr><tr><td>81%</td><td>約5.3連</td><td>19%</td><td>4連以内</td></tr><tr><td>83%</td><td>約5.9連</td><td>17%</td><td>4連以内</td></tr></table></div>
+<p>ここで注意したいのは、<strong>平均と「よくある結果」は違う</strong>ことです。継続率81%の平均は約5.3連ですが、半分のRUSHは4連以内で終わります。平均を押し上げているのは、ときどき出る10連、20連の長い連チャンです。継続率ごとの連チャンの分かれ方は、<a href="../tools/renchan.html">継続率計算ツール</a>で細かく計算できます。</p>
+<figure class="chart"><img src="img/shikumi-totsunyu-keizoku-1.svg" width="720" height="420" loading="lazy" alt="RUSHに入ってから、その連チャン数以上続く確率。エヴァ -319 RED-・リゼロ 鬼がかり2・獣王 獅子の一撃"><figcaption>RUSHに入ってから、その連チャン数以上続く確率。エヴァ -319 RED-・リゼロ 鬼がかり2・獣王 獅子の一撃</figcaption></figure>
+</section>
+<section class="panel" id="s3">
+<h2>同じ1/319.7でも、突入率と継続率でこれだけ違う</h2>
+<p>突入率と継続率の効き方を、大当たり確率が同じ1/319.7の3機種でくらべてみます。</p>
+<div class="table-scroll"><table class="fit wide"><tr><th>機種</th><th>大当たり確率</th><th>RUSH突入率</th><th>継続率</th><th>平均連チャン数</th><th>1000回転ハマり</th></tr><tr><td>エヴァ -319 RED-</td><td>1/319.7</td><td>75%</td><td>81%</td><td>約5.3連</td><td>4.36%</td></tr><tr><td>中森明菜・歌姫伝説</td><td>1/319.7</td><td>100%</td><td>70%</td><td>約3.3連</td><td>4.36%</td></tr><tr><td>獣王 獅子の一撃</td><td>1/319.7</td><td>50%</td><td>50%</td><td>約2.0連</td><td>4.36%</td></tr></table></div><p class="small">※平均連チャン数は、RUSHに入った大当たりを含めた平均（継続率からの単純計算）。1000回転ハマりは、1000回転まで1回も当たらない確率。</p>
+<p>3機種とも、初当たりまでのハマりやすさはまったく同じです。違うのは初当たりのあとです。初当たり1回あたりで、平均何回の大当たりになるかを計算するとこうなります。</p>
+<div class="table-scroll"><table class="fit"><tr><th>機種</th><th>突入率</th><th>継続率</th><th>初当たり1回あたりの平均の大当たり回数</th></tr><tr><td>エヴァ -319 RED-</td><td>75%</td><td>81%</td><td>約4.2回</td></tr><tr><td>中森明菜・歌姫伝説</td><td>100%</td><td>70%</td><td>約3.3回</td></tr><tr><td>獣王 獅子の一撃</td><td>50%</td><td>50%</td><td>1.5回</td></tr></table></div>
+<p class="small">RUSHに入らなかった初当たりは1回、RUSHに入った初当たりは平均連チャン数ぶんとして平均したものです。1回の大当たりの出玉は機種ごとに違うので、出玉の多さをそのまま表すものではありません。</p>
+<p>明菜は全部の初当たりがRUSHに入りますが、継続率は70%です。エヴァは4回に1回RUSHに入りませんが、入れば継続率81%です。平均するとエヴァのほうが大当たりの回数は多くなります。突入率だけ、継続率だけを見ても、台の連チャンのしやすさはわかりません。</p>
+</section>
+<section class="panel" id="s4">
+<h2>2段階のRUSHとラッキートリガー</h2>
+<p>最近の台には、RUSHが2段階になっているものがあります。たとえばSAOアリシゼーション 夜空は、通常のRUSHの継続率が約65%で、上位のRUSHに入ると約75%に上がります。こうした台では、スペック表の「継続率」がどちらのRUSHの数字なのかを確かめる必要があります。</p>
+<p>上位のRUSHは「ラッキートリガー（LT）」と呼ばれることもあります。当サイトの機種ページでは、上位RUSHがある台は、どの数字を使って計算したかを注記しています。</p>
+</section>
+<section class="panel" id="s5">
+<h2>まとめ</h2>
+<ul class="list"><li>突入率は「初当たりのうちRUSHに入る割合」、継続率は「RUSHが次も続く割合」</li><li>RUSHまでの平均回転数は「分母 ÷ 突入率」。突入率25%なら、甘デジでもRUSHは遠い</li><li>STの継続率は、RUSH中の大当たり確率とRUSHの回転数で決まる（鬼がかり2は1/99.9×144回転で約77%）</li><li>平均連チャン数は「1 ÷（1 − 継続率）」。ただし半分のRUSHは平均より短く終わる</li><li>大当たり確率が同じでも、突入率と継続率の組み合わせで、初当たり1回あたりの大当たり回数は約3倍違う</li></ul>
+</section>
+<section class="panel" id="s6">
+<h2>出典</h2>
+<ul class="list"><li><a href="https://p-town.dmm.com/machines/5094" target="_blank" rel="noopener nofollow">ぱちタウン「e Re:ゼロから始める異世界生活 鬼がかり2」</a>（RUSH中の大当たり確率・RUSHの回転数）</li><li>各機種の大当たり確率・突入率・継続率は、当サイトの機種ページの値です（機種ページに出典を載せています）。</li></ul>
+</section>
+<section class="panel try">
+<h2>ハマり確率を計算する</h2>
+<p>この記事の機種は、機種ページの計算機でハマり確率を計算できます。</p>
+<ul class="mlinks"><li><a href="../m/eva-319red.html"><span>エヴァ -319 RED-</span><span class="p">1/319.7</span></a></li><li><a href="../m/nakamori-akina.html"><span>中森明菜・歌姫伝説</span><span class="p">1/319.7</span></a></li><li><a href="../m/juuou.html"><span>獣王 獅子の一撃</span><span class="p">1/319.7</span></a></li><li><a href="../m/rezero-onigakari2.html"><span>リゼロ 鬼がかり2</span><span class="p">1/349.9</span></a></li></ul>
+</section>
+<section class="author-box">
+<p class="ab-head">この記事を書いた人</p>
+<p><strong>han</strong>（PACHI-TOOL 運営者）。パチンコのハマり確率計算機と継続率計算ツールを作っています。記事の中の確率は、計算機と同じ式で計算しています。<a href="../about.html">運営者情報</a></p>
+</section>
+<section class="panel"><h2>ほかの解説記事</h2><ul class="alist"><li><a href="./gensaku-rezero.html">パチンコ リゼロの元ネタ『Re:ゼロから始める異世界生活』とは？原作・アニメと歴代機種のスペック比較</a></li><li><a href="./onigakari2-kuchikomi.html">リゼロ鬼がかり2の口コミは本当？「ハマる」「駆け抜け」を確率で確かめた</a></li><li><a href="./hamari-keisan.html">ハマり確率の計算方法｜1/319で1000回転ハマる確率は約4.3%</a></li><li><a href="./bunbo.html">確率の分母だけ回せば当たる？分母まで回して当たっている確率は約63%</a></li><li><a href="./type-hikaku.html">甘デジ・ライトミドル・ミドルでハマりやすさはどれだけ違う？</a></li></ul></section>
+<footer>
+  <p>記事内の数値は、公表されている大当たり確率などをもとにした確率計算の理論値です。実際の遊技結果を保証するものではありません。<br>
+     18歳未満の方は遊技できません。遊技は自己資金の範囲内でお楽しみください。</p>
+  <p style="margin-top:12px;"><a href="./">解説記事の一覧</a> ／ <a href="../">ハマり確率計算機</a> ／ <a href="../privacy.html">プライバシーポリシー</a> ／ <a href="../about.html">運営者情報</a> ／ <a href="../contact.html">お問い合わせ</a></p>
+</footer>
+
+</div>
+</body>
+</html>

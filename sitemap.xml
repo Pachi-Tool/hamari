@@ -2,10 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://pachi-tool.com/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <!-- h:e4e116778a5f -->
+    <!-- h:3647044550ef -->
   </url>
   <url>
     <loc>https://pachi-tool.com/privacy.html</loc>
@@ -30,10 +30,10 @@
   </url>
   <url>
     <loc>https://pachi-tool.com/articles/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <!-- h:5fc42f6f2d18 -->
+    <!-- h:0b7076ca2dc5 -->
   </url>
   <url>
     <loc>https://pachi-tool.com/articles/bunbo.html</loc>
@@ -43,11 +43,18 @@
     <!-- h:ce512820979d -->
   </url>
   <url>
-    <loc>https://pachi-tool.com/articles/gensaku-rezero.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://pachi-tool.com/articles/gensaku-lycoris.html</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <!-- h:7a04e3cf270c -->
+    <!-- h:1a06d1d6ab48 -->
+  </url>
+  <url>
+    <loc>https://pachi-tool.com/articles/gensaku-rezero.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <!-- h:b10687be9bdd -->
   </url>
   <url>
     <loc>https://pachi-tool.com/articles/hamari-dai.html</loc>
@@ -79,10 +86,10 @@
   </url>
   <url>
     <loc>https://pachi-tool.com/articles/shikumi-totsunyu-keizoku.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <!-- h:5310635d7147 -->
+    <!-- h:a9dc6524f38b -->
   </url>
   <url>
     <loc>https://pachi-tool.com/articles/type-hikaku.html</loc>
@@ -240,10 +247,10 @@
   </url>
   <url>
     <loc>https://pachi-tool.com/m/rezero-onigakari2.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <!-- h:97ac4c78a637 -->
+    <!-- h:eac88b9779b2 -->
   </url>
   <url>
     <loc>https://pachi-tool.com/m/dennonbu-4500.html</loc>
@@ -317,10 +324,10 @@
   </url>
   <url>
     <loc>https://pachi-tool.com/m/lycoris.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <!-- h:95c59a42c4cd -->
+    <!-- h:2b168baf5a37 -->
   </url>
   <url>
     <loc>https://pachi-tool.com/m/umi5-black.html</loc>

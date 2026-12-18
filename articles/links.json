@@ -1,11 +1,9 @@
 {
- "lycoris": [
-  {
-   "file": "gensaku-lycoris.html",
-   "title": "パチンコ リコリコの元ネタ『リコリス・リコイル』とは？アニメの内容と、パチンコのスペックを計算で解説"
-  }
- ],
  "rezero-onigakari2": [
+  {
+   "file": "shikumi-1shu2shu.html",
+   "title": "パチンコの1種2種混合機とは？仕組みと「RUSH中1/99.9（実質）」の意味、継続率の決まり方を解説"
+  },
   {
    "file": "gensaku-lycoris.html",
    "title": "パチンコ リコリコの元ネタ『リコリス・リコイル』とは？アニメの内容と、パチンコのスペックを計算で解説"
@@ -21,6 +19,16 @@
   {
    "file": "onigakari2-kuchikomi.html",
    "title": "リゼロ鬼がかり2の口コミは本当？「ハマる」「駆け抜け」を確率で確かめた"
+  }
+ ],
+ "lycoris": [
+  {
+   "file": "shikumi-1shu2shu.html",
+   "title": "パチンコの1種2種混合機とは？仕組みと「RUSH中1/99.9（実質）」の意味、継続率の決まり方を解説"
+  },
+  {
+   "file": "gensaku-lycoris.html",
+   "title": "パチンコ リコリコの元ネタ『リコリス・リコイル』とは？アニメの内容と、パチンコのスペックを計算で解説"
   }
  ],
  "eva-319red": [

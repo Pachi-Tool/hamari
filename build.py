@@ -891,9 +891,25 @@ def sort_by_new(machines):
     return sorted(machines, key=lambda m: (m.get("intro") or "0000-00-00"), reverse=True)
 
 
-def build_news(data, targets, limit=10):
-    """トップページの「更新履歴」。machines.json の news と、新台の導入日から自動で作る"""
+def build_news(data, targets, limit=5):
+    """トップページの「更新履歴」（新しい順に limit 件）。
+    machines.json の news、新台の導入日、解説記事の公開日（articles/list.json）から自動で作る"""
     items = [(n["date"], n.get("tag", "更新"), esc(n["text"])) for n in data.get("news", [])]
+
+    # 解説記事の公開（build_articles.py が書き出す articles/list.json を読む）。
+    # 同じ日に何本か出た日は1行にまとめる。news に記事の公開を手で書いた日は二重にしない
+    list_path = os.path.join("articles", "list.json")
+    if os.path.exists(list_path):
+        written = {n["date"] for n in data.get("news", []) if "記事" in n.get("text", "")}
+        by_date = {}
+        for a in json.load(open(list_path, encoding="utf-8")):
+            if a.get("date") and a["date"] <= TODAY and a["date"] not in written:
+                by_date.setdefault(a["date"], []).append(a)
+        for d, arts in by_date.items():
+            a = arts[0]
+            link = f'<a href="./articles/{esc(a["file"])}">{esc(a["title"])}</a>'
+            more = f"ほか{len(arts) - 1}本" if len(arts) > 1 else ""
+            items.append((d, "記事", f"解説記事「{link}」{more}を公開しました。"))
     groups = {}
     for m in targets:
         d = m.get("intro") or ""

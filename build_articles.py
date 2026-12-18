@@ -10,6 +10,7 @@ articles_src/ の記事データ（1記事1ファイルの .md）から、解説
   articles/img/<slug>-*.svg 記事の中のグラフ（計算して自動で描く）
   articles/index.html       記事の一覧（カテゴリ別）
   articles/links.json       機種ページから記事へリンクするための対応表（build.py が読む）
+  articles/list.json        公開済みの記事の一覧（build.py がトップの「更新履歴」に使う）
   index.html                トップページの「解説記事」欄（目印の間だけ書き換える）
 
 記事データの書き方（articles_src/<slug>.md）:
@@ -643,6 +644,12 @@ def main():
             links.setdefault(s, []).append({"file": a["file"], "title": a["title"]})
     with open(os.path.join(OUT, "links.json"), "w", encoding="utf-8") as f:
         json.dump(links, f, ensure_ascii=False, indent=1)
+
+    # 公開済みの記事の一覧（build.py がトップページの「更新履歴」に使う）
+    with open(os.path.join(OUT, "list.json"), "w", encoding="utf-8") as f:
+        json.dump([{"file": a["file"], "title": a["title"], "date": a["date"],
+                    "category": a.get("category", "")} for a in all_pub],
+                  f, ensure_ascii=False, indent=1)
 
     update_top(all_pub)
     print(f"\n完了: 記事 {len(pub_gen)}本を生成（手で作った記事 {len(statics)}本と合わせて一覧に{len(all_pub)}本）")

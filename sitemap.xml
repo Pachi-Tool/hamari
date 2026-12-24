@@ -2,10 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://pachi-tool.com/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <!-- h:5c5ed4098eaf -->
+    <!-- h:cd48bfb558cf -->
   </url>
   <url>
     <loc>https://pachi-tool.com/privacy.html</loc>
@@ -30,10 +30,10 @@
   </url>
   <url>
     <loc>https://pachi-tool.com/articles/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <!-- h:b528edeef53d -->
+    <!-- h:8e7c9cfada8c -->
   </url>
   <url>
     <loc>https://pachi-tool.com/articles/bunbo.html</loc>
@@ -44,52 +44,59 @@
   </url>
   <url>
     <loc>https://pachi-tool.com/articles/gensaku-enen.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <!-- h:a850e52c791f -->
+    <!-- h:a0f6d0bec859 -->
   </url>
   <url>
     <loc>https://pachi-tool.com/articles/gensaku-eva.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <!-- h:113fb49910b0 -->
+    <!-- h:e3b67f1aa2e9 -->
   </url>
   <url>
     <loc>https://pachi-tool.com/articles/gensaku-kabaneri.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <!-- h:e5e4aaf2fd23 -->
+    <!-- h:d6a44abce6f8 -->
   </url>
   <url>
     <loc>https://pachi-tool.com/articles/gensaku-lycoris.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <!-- h:e233255b4e1e -->
+    <!-- h:1d95b3fb83ee -->
   </url>
   <url>
     <loc>https://pachi-tool.com/articles/gensaku-rezero.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <!-- h:68507f8c996c -->
+    <!-- h:11e46065b59f -->
   </url>
   <url>
     <loc>https://pachi-tool.com/articles/gensaku-sao.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <!-- h:aa529515f3c1 -->
+    <!-- h:afd6ad32bed9 -->
   </url>
   <url>
     <loc>https://pachi-tool.com/articles/gensaku-shanfro.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <!-- h:da9f86233c74 -->
+    <!-- h:31d653148606 -->
+  </url>
+  <url>
+    <loc>https://pachi-tool.com/articles/gensaku-takt.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <!-- h:b1d229e33bfe -->
   </url>
   <url>
     <loc>https://pachi-tool.com/articles/hamari-dai.html</loc>
@@ -121,17 +128,17 @@
   </url>
   <url>
     <loc>https://pachi-tool.com/articles/shikumi-1shu2shu.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <!-- h:6b1c0d0289a8 -->
+    <!-- h:05b9344a8bf2 -->
   </url>
   <url>
     <loc>https://pachi-tool.com/articles/shikumi-totsunyu-keizoku.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <!-- h:039104de000d -->
+    <!-- h:7b9cb6598cd2 -->
   </url>
   <url>
     <loc>https://pachi-tool.com/articles/type-hikaku.html</loc>
@@ -338,10 +345,10 @@
   </url>
   <url>
     <loc>https://pachi-tool.com/m/tact-opus.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <!-- h:25e7a90213a9 -->
+    <!-- h:8ce97bdca324 -->
   </url>
   <url>
     <loc>https://pachi-tool.com/m/umi-agnes-pe.html</loc>
